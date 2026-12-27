@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #f6f0e4;
+  --bg-card: #fdfaf3;
+  --bg-elevated: #efe6d4;
+  --bg-glass: rgba(253, 250, 243, 0.82);
+  --ink-primary: #1c1713;
+  --ink-secondary: #574c40;
+  --ink-muted: #8a7c6b;
+  --border-ink: rgba(43, 33, 22, 0.14);
+  --border-strong: rgba(43, 33, 22, 0.34);
+  --accent-red: #c83e2b;
+  --accent-red-soft: rgba(200, 62, 43, 0.11);
+  --accent-amber: #d97724;
+  --accent-amber-soft: rgba(217, 119, 36, 0.13);
+  --accent-blue: #2e5e7a;
+  --accent-blue-soft: rgba(46, 94, 122, 0.12);
+  --accent-green: #3f6e4d;
+  --accent-green-soft: rgba(63, 110, 77, 0.12);
+  --shadow-editorial: 0 14px 38px -12px rgba(34, 24, 14, 0.13);
+  --shadow-stamp: 4px 5px 0px rgba(43, 33, 22, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg-paper: #13110f;
+  --bg-card: #1d1a17;
+  --bg-elevated: #27231e;
+  --bg-glass: rgba(26, 23, 20, 0.84);
+  --ink-primary: #f3ece0;
+  --ink-secondary: #bfb3a2;
+  --ink-muted: #8a7e6f;
+  --border-ink: rgba(243, 236, 224, 0.12);
+  --border-strong: rgba(243, 236, 224, 0.28);
+  --accent-red: #eb5a46;
+  --accent-red-soft: rgba(235, 90, 70, 0.16);
+  --accent-amber: #f09a3e;
+  --accent-amber-soft: rgba(240, 154, 62, 0.16);
+  --accent-blue: #5899bf;
+  --accent-blue-soft: rgba(88, 153, 191, 0.16);
+  --accent-green: #62a878;
+  --accent-green-soft: rgba(98, 168, 120, 0.16);
+  --shadow-editorial: 0 18px 44px -12px rgba(0, 0, 0, 0.55);
+  --shadow-stamp: 4px 5px 0px rgba(0, 0, 0, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 复古新闻纸微噪点与半调网点肌理 */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.14'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .paper-grain {
+  mix-blend-mode: soft-light;
+  opacity: 0.16;
+}
+
+.halftone-bg {
+  background-image: radial-gradient(var(--border-ink) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+.font-editorial {
+  font-family: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC",
+    "SimSun", Georgia, serif;
+}
+
+.font-display-en {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 编辑部报刊卡片通用质感 */
+.editorial-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-ink);
+  box-shadow: var(--shadow-editorial);
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.stamp-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-stamp);
+}
+
+/* 蒸汽袅袅上升微动画 */
+@keyframes steamRise {
+  0% {
+    transform: translateY(4px) scaleX(0.95);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-18px) scaleX(1.12);
+    opacity: 0;
+  }
+}
+
+.steam-path-1 {
+  animation: steamRise 2.8s ease-in-out infinite;
+}
+.steam-path-2 {
+  animation: steamRise 2.8s ease-in-out 0.9s infinite;
+}
+.steam-path-3 {
+  animation: steamRise 2.8s ease-in-out 1.8s infinite;
+}
+
+/* 条纹斜线底纹（呼应小组手绘海报斜纹柱状图肌理） */
+.bar-stripe-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.16) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+/* 自定义细腻滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-red);
+}

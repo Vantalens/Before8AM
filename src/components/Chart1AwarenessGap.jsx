@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { Timer, Info } from 'lucide-react';
 import { AnimatedNumber, PosterTriggerButton } from './MotionPrimitives.jsx';
 
 export default function Chart1AwarenessGap({ data, onOpenPoster }) {
-  // matrixMode: 'both' (并置裂谷) | 'aware' (96% 知道危害) | 'skip' (35% 吃不上)
   const [matrixMode, setMatrixMode] = useState('both');
-  // surveyYear: '2018' | '2022'
   const [surveyYear, setSurveyYear] = useState('2018');
+  const chartRef = useRef(null);
+  const inView = useInView(chartRef, { once: true, margin: '-40px' });
 
   const cells = Array.from({ length: 100 }, (_, i) => i);
 
@@ -18,40 +18,50 @@ export default function Chart1AwarenessGap({ data, onOpenPoster }) {
     if (matrixMode === 'skip') {
       return idx < 35 ? 'var(--accent-red)' : 'var(--border-ink)';
     }
-    // 并置模式：前 35 个代表「不能每天吃早餐 (35%)」，35..95 代表「知晓危害且规律就餐」，96..99 代表「未充分知晓 (4%)」
     if (idx < 35) return 'var(--accent-red)';
     if (idx < 96) return 'var(--accent-blue)';
     return 'var(--border-strong)';
   };
 
   return (
-    <div className="editorial-card rounded-3xl p-5 sm:p-8 mt-10">
+    <div ref={chartRef} className="editorial-card rounded-3xl p-5 sm:p-7 mt-7">
       {/* 图表头部 */}
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b" style={{ borderColor: 'var(--border-ink)' }}>
+      <div
+        className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-5 border-b"
+        style={{ borderColor: 'var(--border-ink)' }}
+      >
         <div>
           <span
-            className="inline-block px-2.5 py-1 rounded text-xs font-bold tracking-wider mb-2"
+            className="inline-block px-2.5 py-0.5 rounded text-xs font-bold tracking-wider mb-1.5"
             style={{ backgroundColor: 'var(--accent-red-soft)', color: 'var(--accent-red)' }}
           >
             {data.badge}
           </span>
-          <h3 className="font-editorial text-2xl sm:text-3xl font-black leading-tight">
+          <h3 className="font-editorial text-xl sm:text-2xl font-black leading-tight">
             {data.title}
           </h3>
-          <p className="text-xs sm:text-sm mt-1.5" style={{ color: 'var(--ink-secondary)' }}>
+          <p className="text-xs sm:text-[13.5px] mt-1" style={{ color: 'var(--ink-secondary)' }}>
             {data.subtitle}
           </p>
         </div>
         <PosterTriggerButton onClick={() => onOpenPoster(0)} />
       </div>
 
-      {/* 双面板主体：左 百人知行并置矩阵 + 右 不规律原因与年份对照 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mt-6">
-        {/* 左面板：认知与行为的并置 */}
-        <div className="lg:col-span-6 p-5 rounded-2xl border" style={{ backgroundColor: 'var(--bg-paper)', borderColor: 'var(--border-ink)' }}>
+      {/* 双面板等高并置：左 百人矩阵（图文左右紧凑排布） + 右 不规律原因与速食仪表 */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5 items-stretch">
+        {/* 左面板：认知与行为并置 */}
+        <div
+          className="lg:col-span-6 p-4 sm:p-5 rounded-2xl border flex flex-col justify-between"
+          style={{ backgroundColor: 'var(--bg-paper)', borderColor: 'var(--border-ink)' }}
+        >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h4 className="font-editorial text-lg font-bold">认知与行为的并置（百人缩影）</h4>
-            <div className="inline-flex rounded-full p-0.5 border" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-ink)' }}>
+            <h4 className="font-editorial text-base sm:text-lg font-bold">
+              认知与行为的并置（百人样本）
+            </h4>
+            <div
+              className="inline-flex rounded-full p-0.5 border"
+              style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-ink)' }}
+            >
               {[
                 { id: 'both', label: '知行反差' },
                 { id: 'aware', label: '96% 知危害' },
@@ -73,67 +83,88 @@ export default function Chart1AwarenessGap({ data, onOpenPoster }) {
             </div>
           </div>
 
-          {/* 10x10 动态点阵 */}
-          <div className="grid grid-cols-10 gap-1.5 sm:gap-2 max-w-[310px] mx-auto my-4">
-            {cells.map((idx) => (
-              <motion.div
-                key={idx}
-                initial={{ scale: 0, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true }}
-                animate={{
-                  backgroundColor: getCellColor(idx),
-                  scale: matrixMode === 'both' && idx < 35 ? [1, 1.08, 1] : 1
-                }}
-                transition={{
-                  delay: (idx % 10) * 0.018 + Math.floor(idx / 10) * 0.018,
-                  duration: 0.35
-                }}
-                className="aspect-square rounded-md shadow-2xs"
-                title={
-                  idx < 35
-                    ? '不能做到每天吃早餐 (35%)'
-                    : idx < 96
-                    ? '清楚认知不吃早餐对健康有害 (96%)'
-                    : '其他受访者 (4%)'
-                }
-              />
-            ))}
+          {/* 10x10 紧凑点阵 + 图例横向组合，消除纵向高度膨胀 */}
+          <div className="flex flex-col sm:flex-row items-center gap-5 my-auto py-1">
+            <div className="grid grid-cols-10 gap-1.5 w-[178px] sm:w-[188px] shrink-0">
+              {cells.map((idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={
+                    inView
+                      ? {
+                          scale: 1,
+                          opacity: 1,
+                          backgroundColor: getCellColor(idx)
+                        }
+                      : {}
+                  }
+                  transition={{
+                    delay: (idx % 10) * 0.012 + Math.floor(idx / 10) * 0.012,
+                    duration: 0.28
+                  }}
+                  className="aspect-square rounded-[4px]"
+                />
+              ))}
+            </div>
+
+            <div className="flex-1 w-full space-y-4">
+              {data.juxtaposition.map((bar, idx) => (
+                <div key={idx}>
+                  <div className="flex items-baseline justify-between gap-2 text-xs mb-1">
+                    <span className="font-bold leading-snug" style={{ color: 'var(--ink-primary)' }}>
+                      {bar.tag}
+                    </span>
+                    <span
+                      className="font-editorial text-2xl font-black tabular-nums shrink-0 leading-none"
+                      style={{ color: bar.color }}
+                    >
+                      <AnimatedNumber value={bar.value} suffix="%" />
+                    </span>
+                  </div>
+                  <p className="text-[11px] mb-1.5 leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                    {bar.label}
+                  </p>
+                  <div
+                    className="h-3 rounded-full overflow-hidden"
+                    style={{ backgroundColor: 'var(--bg-elevated)' }}
+                  >
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: inView ? `${bar.value}%` : 0 }}
+                      transition={{ duration: 0.8, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full rounded-full bar-stripe-pattern"
+                      style={{ backgroundColor: bar.color }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* 两条核心对比条 */}
-          <div className="space-y-3.5 mt-5">
-            {data.juxtaposition.map((bar, idx) => (
-              <div key={idx}>
-                <div className="flex items-baseline justify-between gap-2 text-xs mb-1">
-                  <span className="font-semibold" style={{ color: 'var(--ink-primary)' }}>
-                    {bar.label}
-                  </span>
-                  <span className="font-editorial text-xl font-black tabular-nums shrink-0" style={{ color: bar.color }}>
-                    <AnimatedNumber value={bar.value} suffix="%" />
-                  </span>
-                </div>
-                <div className="h-3.5 rounded-full overflow-hidden p-0.5" style={{ backgroundColor: 'var(--bg-elevated)' }}>
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${bar.value}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.05, delay: idx * 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full rounded-full bar-stripe-pattern"
-                    style={{ backgroundColor: bar.color }}
-                  />
-                </div>
-              </div>
-            ))}
+          <div
+            className="mt-4 pt-3 border-t flex items-center justify-between text-[11px]"
+            style={{ borderColor: 'var(--border-ink)', color: 'var(--ink-muted)' }}
+          >
+            <span>■ 红格：35% 未能每天吃早餐</span>
+            <span>■ 蓝格：知晓危害且规律就餐</span>
           </div>
         </div>
 
-        {/* 右面板：不规律吃早餐的原因 + 2018/2022 双调查印证 */}
+        {/* 右面板：不规律原因 + 81% 速食压缩卡（上下紧密衔接无断层） */}
         <div className="lg:col-span-6 flex flex-col justify-between gap-4">
-          <div className="p-5 rounded-2xl border" style={{ backgroundColor: 'var(--bg-paper)', borderColor: 'var(--border-ink)' }}>
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <h4 className="font-editorial text-lg font-bold">不规律吃早餐的原因</h4>
-              <div className="inline-flex rounded-full p-0.5 border" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-ink)' }}>
+          <div
+            className="p-4 sm:p-5 rounded-2xl border flex-1 flex flex-col justify-between"
+            style={{ backgroundColor: 'var(--bg-paper)', borderColor: 'var(--border-ink)' }}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <h4 className="font-editorial text-base sm:text-lg font-bold">
+                不规律吃早餐的原因
+              </h4>
+              <div
+                className="inline-flex rounded-full p-0.5 border"
+                style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-ink)' }}
+              >
                 <button
                   type="button"
                   onClick={() => setSurveyYear('2018')}
@@ -160,24 +191,26 @@ export default function Chart1AwarenessGap({ data, onOpenPoster }) {
             </div>
 
             {surveyYear === '2018' ? (
-              <div className="space-y-4">
+              <div className="space-y-3 my-auto">
                 {data.reasons2018.map((r, i) => (
                   <div key={r.label}>
-                    <div className="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+                    <div className="flex items-center justify-between text-xs mb-1">
                       <span className="font-semibold">{r.label}</span>
                       <span
-                        className="font-editorial text-xl font-black tabular-nums"
+                        className="font-editorial text-lg font-black tabular-nums"
                         style={{ color: r.highlight ? 'var(--accent-red)' : 'var(--ink-secondary)' }}
                       >
                         {r.value}%
                       </span>
                     </div>
-                    <div className="h-4 rounded-lg overflow-hidden" style={{ backgroundColor: 'var(--bg-elevated)' }}>
+                    <div
+                      className="h-3.5 rounded-lg overflow-hidden"
+                      style={{ backgroundColor: 'var(--bg-elevated)' }}
+                    >
                       <motion.div
                         initial={{ width: 0 }}
-                        whileInView={{ width: `${r.value}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.9, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                        animate={{ width: inView ? `${r.value}%` : 0 }}
+                        transition={{ duration: 0.75, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                         className="h-full rounded-lg bar-stripe-pattern"
                         style={{
                           backgroundColor: r.highlight ? 'var(--accent-red)' : 'var(--ink-muted)'
@@ -189,20 +222,21 @@ export default function Chart1AwarenessGap({ data, onOpenPoster }) {
               </div>
             ) : (
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-4 rounded-xl border-2 border-dashed"
+                className="p-3.5 rounded-xl border-2 border-dashed my-auto"
                 style={{ borderColor: 'var(--accent-red)', backgroundColor: 'var(--accent-red-soft)' }}
               >
-                <div className="flex items-baseline gap-3">
-                  <span className="font-editorial text-4xl sm:text-5xl font-black tabular-nums" style={{ color: 'var(--accent-red)' }}>
+                <div className="flex items-baseline gap-2.5">
+                  <span
+                    className="font-editorial text-3xl sm:text-4xl font-black tabular-nums"
+                    style={{ color: 'var(--accent-red)' }}
+                  >
                     {data.callout2022.value}
                   </span>
-                  <span className="text-xs sm:text-sm font-bold">
-                    {data.callout2022.title}
-                  </span>
+                  <span className="text-xs font-bold">{data.callout2022.title}</span>
                 </div>
-                <p className="text-xs sm:text-sm mt-2.5 leading-relaxed" style={{ color: 'var(--ink-primary)' }}>
+                <p className="text-xs mt-2 leading-relaxed" style={{ color: 'var(--ink-primary)' }}>
                   {data.callout2022.desc}
                 </p>
               </motion.div>
@@ -210,22 +244,25 @@ export default function Chart1AwarenessGap({ data, onOpenPoster }) {
           </div>
 
           {/* 81% ≤ 15 分钟速食压缩仪表卡 */}
-          <div className="stamp-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+          <div className="stamp-card rounded-2xl p-4 flex items-center gap-3.5">
             <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
+              className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
               style={{ backgroundColor: 'var(--accent-amber-soft)', color: 'var(--accent-amber)' }}
             >
-              <Timer className="w-7 h-7" />
+              <Timer className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-baseline gap-2">
-                <span className="font-editorial text-2xl sm:text-3xl font-black tabular-nums" style={{ color: 'var(--accent-amber)' }}>
+                <span
+                  className="font-editorial text-2xl font-black tabular-nums leading-none"
+                  style={{ color: 'var(--accent-amber)' }}
+                >
                   <AnimatedNumber value={data.fastEatingRate} suffix="%" />
                 </span>
-                <span className="text-xs font-bold">早餐耗时在 15 分钟以内</span>
+                <span className="text-xs font-bold">受访者早餐耗时 ≤ 15 分钟</span>
               </div>
-              <p className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                不仅不吃的人归咎于「没时间」（49% → 53.9%），即便吃上早餐的人，也有超八成被严重压缩成匆忙吞咽的速食行为。
+              <p className="text-[11.5px] mt-1 leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                不仅缺席者归因于「没时间」（49% → 53.9%），即便吃上早饭的人也有超八成沦为极致速食。
               </p>
             </div>
           </div>
@@ -233,7 +270,10 @@ export default function Chart1AwarenessGap({ data, onOpenPoster }) {
       </div>
 
       {/* 底部方法论注释与数据来源 */}
-      <div className="mt-6 pt-4 border-t text-[11px] space-y-1 leading-relaxed" style={{ borderColor: 'var(--border-ink)', color: 'var(--ink-muted)' }}>
+      <div
+        className="mt-5 pt-3.5 border-t text-[11px] space-y-1 leading-relaxed"
+        style={{ borderColor: 'var(--border-ink)', color: 'var(--ink-muted)' }}
+      >
         <p className="flex items-start gap-1.5">
           <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
           <span>{data.methodNote}</span>

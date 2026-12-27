@@ -103,7 +103,7 @@ window.STORY_CONTENT = {
       },
       {
         id: "milk-oats",
-        name: "温牛奶坚果燕麦",
+        name: "牛奶坚果燕麦",
         en: "Milk, Nuts & Oats",
         categories: ["grain", "dairy"],
         timeCost: "4 min",
@@ -114,7 +114,7 @@ window.STORY_CONTENT = {
       },
       {
         id: "fruit-salad",
-        name: "鲜切圣女果蔬果盒",
+        name: "圣女果鲜蔬盒",
         en: "Fresh Fruit & Greens",
         categories: ["veg"],
         timeCost: "5 min",
@@ -166,7 +166,7 @@ window.STORY_CONTENT = {
       id: "chapter-campus",
       navTitle: "04 高校与华科",
       kicker: "CHAPTER 04 · 回归高校现场",
-      heading: "解剖「时间贫困」的麻雀：不到六成吃早饭的大学生",
+      heading: "解剖「时间贫困」的麻雀：每天吃早饭的学生不足六成",
       leadStat: { value: "54.6%", unit: "五地均值", caption: "跨度十五年高校调查中，每天吃早餐的学生不足六成" },
       paragraphs: [
         "全国性的“时间紧缺”，落到华中科技大学的校园里，就是具体的时刻表与空间动线。放眼跨越十五年的五地高校调查，每天吃早餐的学生比例在 44.0% 到 60.3% 之间徘徊，均值仅为 54.6%。结合地方性调查数据与我们的校园实地观察，华科的情况绝非孤例。",
@@ -178,6 +178,7 @@ window.STORY_CONTENT = {
       navTitle: "05 时间赤字",
       kicker: "CHAPTER 05 · 总结升华",
       heading: "从健康赤字到时间赤字：接住年轻人的早晨",
+      leadStat: { value: "+15", unit: "分钟弹性", caption: "呼吁在制度齿轮间留出窗口延时与通勤补给的喘息缝隙" },
       pullQuote: "接住年轻人的早餐，就是接住他们对生活的掌控感。让早晨慢下来，这个社会才会有真正的活力与温度。",
       paragraphs: [
         "把镜头拉远，今天我们所讨论的“被跳过的早餐”，实质上是一场隐秘的“青年时间贫困”危机。在追求效率、绩点、实习与未来规划的狂奔中，年轻人的早晨被切割成了以分钟为单位的绩效目标。我们的社会系统——无论是严丝合缝的早八打卡制度、物理距离不断拉长的大学城规划，还是无孔不入的竞争焦虑——都在无形中压缩着青年人从容吃一顿早餐的空间。早餐，作为一天中最具松弛感、最私人化的存在，成了最先被抛弃的“成本”。",
@@ -209,13 +210,14 @@ window.STORY_CONTENT = {
     routes: [
       {
         id: "dine-in",
-        name: "方案 A：去食堂堂食热干面",
+        name: "食堂堂食热干面",
+        code: "方案 A",
         tag: "完整早餐 · 必然迟到",
         steps: [
-          { label: "宿舍步行至食堂", min: 6, color: "#2E5E7A" },
-          { label: "早高峰窗口排队", min: 5, color: "#D97724" },
-          { label: "坐下快速吞咽", min: 10, color: "#C83E2B" },
-          { label: "食堂奔向教学楼", min: 8, color: "#5C5346" }
+          { label: "步行至食堂", min: 6, color: "#2E5E7A" },
+          { label: "窗口排队", min: 5, color: "#D97724" },
+          { label: "坐下吞咽", min: 10, color: "#C83E2B" },
+          { label: "奔向教学楼", min: 8, color: "#5C5346" }
         ],
         nutritionScore: 2,
         satiety: 92,
@@ -223,12 +225,13 @@ window.STORY_CONTENT = {
       },
       {
         id: "grab-bun",
-        name: "方案 B：便利店/路边抓包子边走边啃",
+        name: "便利店买包边走边啃",
+        code: "方案 B",
         tag: "踩点进班 · 极度速食",
         steps: [
-          { label: "顺路冲进便利店", min: 3, color: "#2E5E7A" },
-          { label: "扫码拿包子豆浆", min: 2, color: "#D97724" },
-          { label: "边快走边吞咽（重叠动线）", min: 13, color: "#3F6E4D" }
+          { label: "进便利店", min: 3, color: "#2E5E7A" },
+          { label: "扫码拿包子", min: 2, color: "#D97724" },
+          { label: "边快走边吞咽", min: 13, color: "#3F6E4D" }
         ],
         nutritionScore: 2,
         satiety: 70,
@@ -236,19 +239,21 @@ window.STORY_CONTENT = {
       },
       {
         id: "stale-bread",
-        name: "方案 C：抓起昨晚囤在桌面的冷面包",
+        name: "抓起昨晚囤的冷面包",
+        code: "方案 C",
         tag: "零排队折返 · 质量降级",
         steps: [
-          { label: "桌边抓起包装面包", min: 1, color: "#D97724" },
+          { label: "桌边抓面包", min: 1, color: "#D97724" },
           { label: "宿舍直奔教学楼", min: 14, color: "#2E5E7A" }
         ],
         nutritionScore: 1,
         satiety: 55,
-        verdict: "总耗时 15 分钟，安全准点；但全靠高糖精制碳水填肚，落入 26.5% 的「单一食物类别」区间。"
+        verdict: "总耗时 15 分钟，安全准点；但全靠精制碳水填肚，落入 26.5% 的「单一食物类别」区间。"
       },
       {
         id: "skip-all",
-        name: "方案 D：直接放弃早餐空腹冲刺",
+        name: "放弃早餐空腹冲刺",
+        code: "方案 D",
         tag: "准点率优先 · 健康赤字",
         steps: [
           { label: "空腹直奔教学楼", min: 14, color: "#5C5346" }
@@ -264,14 +269,14 @@ window.STORY_CONTENT = {
         label: "通勤主干道增设快捷早餐车",
         savedMin: 5,
         nutritionBoost: 1,
-        desc: "省去绕路食堂与长队等待约 5 分钟，顺路即可拿到热食与牛奶蛋品。"
+        desc: "省去绕路食堂与长队等待约 5 分钟，顺路即可买到热食与牛奶蛋品。"
       },
       {
         id: "window-delay",
-        label: "课间补给 / 食堂窗口推迟 15 分钟关闭",
+        label: "课间补给 / 食堂窗口推迟 15 分钟",
         savedMin: 6,
         nutritionBoost: 1,
-        desc: "允许早八前先垫一口简餐、第一节课间从容补齐热食，打破「过点没饭吃」的刚性挤压。"
+        desc: "早八前先垫简餐、课间从容补齐热食，打破「过点没饭吃」的刚性时间挤压。"
       }
     ]
   },
@@ -429,7 +434,7 @@ window.STORY_CONTENT = {
           note: "注：其余三项调查未单列该选项。"
         }
       ],
-      extraInsight: "隐藏线索：四川南充高校样本中，另有 69.8% 的受访学生对学校食堂早餐不满意——供给单一与时间紧迫形成了双重劝退。",
+      extraInsight: "在四川南充高校样本中，另有高达 69.8% 的受访学生对学校食堂早餐不满意——供给单一与时间紧迫形成了双重劝退。",
       source: "浙江医学生 2002；四川南充某高校 2014；中国青年网校园通讯社（N=3069）；《中国居民早餐行为白皮书》城市居民 2022。"
     }
   },

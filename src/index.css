@@ -4,34 +4,34 @@
   --bg-paper: #f6f0e4;
   --bg-card: #fdfaf3;
   --bg-elevated: #efe6d4;
-  --bg-glass: rgba(253, 250, 243, 0.82);
+  --bg-glass: rgba(249, 244, 234, 0.88);
   --ink-primary: #1c1713;
-  --ink-secondary: #574c40;
-  --ink-muted: #8a7c6b;
-  --border-ink: rgba(43, 33, 22, 0.14);
-  --border-strong: rgba(43, 33, 22, 0.34);
+  --ink-secondary: #53483c;
+  --ink-muted: #857766;
+  --border-ink: rgba(43, 33, 22, 0.13);
+  --border-strong: rgba(43, 33, 22, 0.3);
   --accent-red: #c83e2b;
-  --accent-red-soft: rgba(200, 62, 43, 0.11);
+  --accent-red-soft: rgba(200, 62, 43, 0.1);
   --accent-amber: #d97724;
-  --accent-amber-soft: rgba(217, 119, 36, 0.13);
+  --accent-amber-soft: rgba(217, 119, 36, 0.12);
   --accent-blue: #2e5e7a;
-  --accent-blue-soft: rgba(46, 94, 122, 0.12);
+  --accent-blue-soft: rgba(46, 94, 122, 0.11);
   --accent-green: #3f6e4d;
-  --accent-green-soft: rgba(63, 110, 77, 0.12);
-  --shadow-editorial: 0 14px 38px -12px rgba(34, 24, 14, 0.13);
-  --shadow-stamp: 4px 5px 0px rgba(43, 33, 22, 0.12);
+  --accent-green-soft: rgba(63, 110, 77, 0.11);
+  --shadow-editorial: 0 12px 32px -10px rgba(34, 24, 14, 0.11);
+  --shadow-stamp: 3px 4px 0px rgba(43, 33, 22, 0.11);
 }
 
 [data-theme="dark"] {
   --bg-paper: #13110f;
-  --bg-card: #1d1a17;
-  --bg-elevated: #27231e;
-  --bg-glass: rgba(26, 23, 20, 0.84);
+  --bg-card: #1c1916;
+  --bg-elevated: #26221d;
+  --bg-glass: rgba(22, 19, 16, 0.88);
   --ink-primary: #f3ece0;
-  --ink-secondary: #bfb3a2;
-  --ink-muted: #8a7e6f;
+  --ink-secondary: #c2b6a5;
+  --ink-muted: #8c8070;
   --border-ink: rgba(243, 236, 224, 0.12);
-  --border-strong: rgba(243, 236, 224, 0.28);
+  --border-strong: rgba(243, 236, 224, 0.26);
   --accent-red: #eb5a46;
   --accent-red-soft: rgba(235, 90, 70, 0.16);
   --accent-amber: #f09a3e;
@@ -40,8 +40,8 @@
   --accent-blue-soft: rgba(88, 153, 191, 0.16);
   --accent-green: #62a878;
   --accent-green-soft: rgba(98, 168, 120, 0.16);
-  --shadow-editorial: 0 18px 44px -12px rgba(0, 0, 0, 0.55);
-  --shadow-stamp: 4px 5px 0px rgba(0, 0, 0, 0.42);
+  --shadow-editorial: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
+  --shadow-stamp: 3px 4px 0px rgba(0, 0, 0, 0.42);
 }
 
 * {
@@ -52,8 +52,9 @@ html {
   scroll-behavior: auto;
   background-color: var(--bg-paper);
   color: var(--ink-primary);
-  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  font-size: 16px;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
@@ -67,20 +68,46 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* 统一主版心栅格：全站严丝合缝对齐 1080px */
+.master-container {
+  width: 100%;
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .master-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* 中文孤字换行抑制与标题视觉均衡 */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
 /* 复古新闻纸微噪点与半调网点肌理 */
 .paper-grain {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 40;
-  opacity: 0.28;
+  opacity: 0.24;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.14'/%3E%3C/svg%3E");
 }
 
 [data-theme="dark"] .paper-grain {
   mix-blend-mode: soft-light;
-  opacity: 0.16;
+  opacity: 0.15;
 }
 
 .halftone-bg {
@@ -106,7 +133,7 @@ body {
   background-color: var(--bg-card);
   border: 1px solid var(--border-ink);
   box-shadow: var(--shadow-editorial);
-  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .stamp-card {
@@ -125,7 +152,7 @@ body {
     opacity: 0.55;
   }
   100% {
-    transform: translateY(-18px) scaleX(1.12);
+    transform: translateY(-16px) scaleX(1.1);
     opacity: 0;
   }
 }
@@ -140,7 +167,7 @@ body {
   animation: steamRise 2.8s ease-in-out 1.8s infinite;
 }
 
-/* 条纹斜线底纹（呼应小组手绘海报斜纹柱状图肌理） */
+/* 条纹斜线底纹 */
 .bar-stripe-pattern {
   background-image: repeating-linear-gradient(
     -45deg,
@@ -151,7 +178,6 @@ body {
   );
 }
 
-/* 自定义细腻滚动条 */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

@@ -27,10 +27,9 @@ export default function App() {
   const [modalState, setModalState] = useState({ open: false, index: 0 });
   const lenisRef = useRef(null);
 
-  // 初始化 Lenis 丝滑惯性滚动
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true
     });
@@ -49,12 +48,10 @@ export default function App() {
     };
   }, []);
 
-  // 同步日夜主题属性
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  // 监听视口当前章节以驱动底部悬浮导航胶囊流体高亮
   useEffect(() => {
     const observers = [];
     SECTION_IDS.forEach((id) => {
@@ -68,7 +65,7 @@ export default function App() {
             }
           });
         },
-        { rootMargin: '-32% 0px -52% 0px', threshold: 0 }
+        { rootMargin: '-28% 0px -55% 0px', threshold: 0 }
       );
       obs.observe(el);
       observers.push(obs);
@@ -80,7 +77,7 @@ export default function App() {
     const target = document.getElementById(id);
     if (!target) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -24 });
+      lenisRef.current.scrollTo(target, { offset: -68 });
     } else {
       target.scrollIntoView({ behavior: 'smooth' });
     }
@@ -93,7 +90,7 @@ export default function App() {
   if (!content) {
     return (
       <div className="min-h-screen flex items-center justify-center p-8 text-center">
-        正在加载《早餐观察情报》数据配置（请确保 public/data/story-content.js 存在）…
+        正在加载《早餐观察情报》数据配置…
       </div>
     );
   }
@@ -123,10 +120,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen relative selection:bg-amber-300 selection:text-stone-950">
-      {/* 新闻纸细腻噪点肌理层 */}
       <div className="paper-grain" />
 
-      {/* 顶部进度条 + 底部磨砂胶囊导航 */}
+      {/* 顶部吸顶毛玻璃导航栏（不遮挡正文与餐桌任何卡片） */}
       <NavbarPill
         activeSection={activeSection}
         onJump={handleJump}
@@ -135,36 +131,32 @@ export default function App() {
         onOpenGallery={() => openPoster(0)}
       />
 
-      {/* 00 首屏：报头 + 巨幅标题 +「戳一戳」互动早餐桌 */}
+      {/* 00 首屏：紧凑报头 + 左右齐平导语区 + 4x2 等高互动早餐桌 */}
       <HeroBreakfastTable
         meta={content.meta}
         tableData={content.breakfastTable}
         onStartReading={() => handleJump('chapter-arithmetic')}
       />
 
-      {/* 主体叙事与交互图表流 */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 sm:space-y-32">
-        {/* CHAPTER 01：个体的早晨 —— 7:40 早八生存算术 */}
-        <section id="chapter-arithmetic" className="scroll-mt-10">
+      {/* 统一 master-container 栅格的章节与图表流 */}
+      <main className="master-container space-y-16 sm:space-y-20">
+        <section id="chapter-arithmetic" className="scroll-mt-20">
           <ChapterNarrative chapter={content.chapters.block1} index={1} />
           <MorningMathSimulator simData={content.morningSimulator} />
         </section>
 
-        {/* CHAPTER 02：第一重剥夺 —— 被挤出局的时间（核心图一 + 核心图四） */}
-        <section id="chapter-time" className="scroll-mt-10">
+        <section id="chapter-time" className="scroll-mt-20">
           <ChapterNarrative chapter={content.chapters.block2} index={2} />
           <Chart1AwarenessGap data={content.charts.chart1} onOpenPoster={openPoster} />
           <Chart4SkipReasons data={content.charts.chart4} onOpenPoster={openPoster} />
         </section>
 
-        {/* CHAPTER 03：第二重剥夺 —— 被降级的质量与周末悖论（核心图二） */}
-        <section id="chapter-quality" className="scroll-mt-10">
+        <section id="chapter-quality" className="scroll-mt-20">
           <ChapterNarrative chapter={content.chapters.block3} index={3} />
           <Chart2QualityParadox data={content.charts.chart2} onOpenPoster={openPoster} />
         </section>
 
-        {/* CHAPTER 04：回归高校与华科 —— 解剖时间贫困的麻雀（核心图三 + 华科问卷可配置舱） */}
-        <section id="chapter-campus" className="scroll-mt-10">
+        <section id="chapter-campus" className="scroll-mt-20">
           <ChapterNarrative chapter={content.chapters.block4} index={4} />
           <Chart3CampusRates
             data={content.charts.chart3}
@@ -173,8 +165,7 @@ export default function App() {
           />
         </section>
 
-        {/* CHAPTER 05：总结升华 —— 从健康赤字到时间赤字 + 共鸣票根 + 导图 + 文献 */}
-        <section id="chapter-deficit" className="scroll-mt-10">
+        <section id="chapter-deficit" className="scroll-mt-20">
           <ChapterNarrative chapter={content.chapters.block5} index={5} />
           <ClosingResonanceAndMindmap
             pullQuote={content.chapters.block5.pullQuote}
@@ -188,7 +179,6 @@ export default function App() {
         </section>
       </main>
 
-      {/* 原版《早餐观察情报》4 张手绘海报高清灯箱 */}
       <OriginalPostersModal
         isOpen={modalState.open}
         initialIndex={modalState.index}

@@ -77,7 +77,8 @@ export default function App() {
     const target = document.getElementById(id);
     if (!target) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -68 });
+      // Lenis 自动读取目标元素的 CSS scroll-margin-top，无需额外叠加负 offset
+      lenisRef.current.scrollTo(target, { offset: 0 });
     } else {
       target.scrollIntoView({ behavior: 'smooth' });
     }
@@ -138,25 +139,25 @@ export default function App() {
         onStartReading={() => handleJump('chapter-arithmetic')}
       />
 
-      {/* 统一 master-container 栅格的章节与图表流 */}
-      <main className="master-container space-y-16 sm:space-y-20">
-        <section id="chapter-arithmetic" className="scroll-mt-20">
+      {/* 统一 master-container 栅格的章节与图表流（紧凑连贯的板块间距，匹配 55px 顶部导航留白） */}
+      <main className="master-container space-y-8 sm:space-y-10">
+        <section id="chapter-arithmetic" className="scroll-mt-[64px]">
           <ChapterNarrative chapter={content.chapters.block1} index={1} />
           <MorningMathSimulator simData={content.morningSimulator} />
         </section>
 
-        <section id="chapter-time" className="scroll-mt-20">
+        <section id="chapter-time" className="scroll-mt-[64px]">
           <ChapterNarrative chapter={content.chapters.block2} index={2} />
           <Chart1AwarenessGap data={content.charts.chart1} onOpenPoster={openPoster} />
           <Chart4SkipReasons data={content.charts.chart4} onOpenPoster={openPoster} />
         </section>
 
-        <section id="chapter-quality" className="scroll-mt-20">
+        <section id="chapter-quality" className="scroll-mt-[64px]">
           <ChapterNarrative chapter={content.chapters.block3} index={3} />
           <Chart2QualityParadox data={content.charts.chart2} onOpenPoster={openPoster} />
         </section>
 
-        <section id="chapter-campus" className="scroll-mt-20">
+        <section id="chapter-campus" className="scroll-mt-[64px]">
           <ChapterNarrative chapter={content.chapters.block4} index={4} />
           <Chart3CampusRates
             data={content.charts.chart3}
@@ -165,7 +166,7 @@ export default function App() {
           />
         </section>
 
-        <section id="chapter-deficit" className="scroll-mt-20">
+        <section id="chapter-deficit" className="scroll-mt-[64px]">
           <ChapterNarrative chapter={content.chapters.block5} index={5} />
           <ClosingResonanceAndMindmap
             pullQuote={content.chapters.block5.pullQuote}

@@ -135,7 +135,7 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
   const isQualified = coveredCategories.length >= 3;
 
   return (
-    <header id="hero-table" className="relative pt-5 sm:pt-7 pb-12 sm:pb-16 overflow-hidden">
+    <header id="hero-table" className="scroll-mt-[56px] relative pt-4 sm:pt-5 pb-5 sm:pb-6 overflow-hidden">
       {/* 柔和晨光氛围背景 */}
       <div
         className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full blur-3xl opacity-20"
@@ -499,7 +499,7 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
         </motion.div>
 
         {/* 向下滚动引导按钮 */}
-        <div className="mt-7 text-center">
+        <div className="mt-5 text-center">
           <motion.button
             type="button"
             onClick={onStartReading}

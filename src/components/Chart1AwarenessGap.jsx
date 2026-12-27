@@ -7,7 +7,7 @@ export default function Chart1AwarenessGap({ data, onOpenPoster }) {
   const [matrixMode, setMatrixMode] = useState('both');
   const [surveyYear, setSurveyYear] = useState('2018');
   const chartRef = useRef(null);
-  const inView = useInView(chartRef, { once: true, margin: '-40px' });
+  const inView = useInView(chartRef, { once: true, amount: 0.05 });
 
   const cells = Array.from({ length: 100 }, (_, i) => i);
 

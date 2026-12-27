@@ -14,7 +14,7 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
   const [highlightGroup, setHighlightGroup] = useState('unqualified');
   const [dayMode, setDayMode] = useState('weekend');
   const chartRef = useRef(null);
-  const inView = useInView(chartRef, { once: true, margin: '-40px' });
+  const inView = useInView(chartRef, { once: true, amount: 0.05 });
 
   return (
     <div ref={chartRef} className="editorial-card rounded-3xl p-5 sm:p-7 mt-7">

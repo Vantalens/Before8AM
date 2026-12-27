@@ -37,15 +37,15 @@ export function AnimatedNumber({
 }
 
 /**
- * 通用渐显容器
+ * 通用渐显容器（进入视口即刻响应，避免滚动初段出现空白区）
  */
-export function RevealBlock({ children, delay = 0, y = 20, className = '' }) {
+export function RevealBlock({ children, delay = 0, y = 12, className = '' }) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -54,14 +54,11 @@ export function RevealBlock({ children, delay = 0, y = 20, className = '' }) {
 }
 
 /**
- * 编辑部 5:7 对称平衡双栏章节叙事组件：
- * - 与下方图表卡片完全同宽（100% 满栅格对齐，消除左右缩进跳变）
- * - 左栏（5列）垂直整合「章节标签 + 大标题 + 核心指标印章卡」，右栏（7列）承载黄金字宽（约34字/行）正文
- * - 左右栏高度自然齐平，彻底消除 200px 空白断层
+ * 编辑部 5:7 对称平衡双栏章节叙事组件
  */
 export function ChapterNarrative({ chapter, index }) {
   return (
-    <div className="pt-8 border-t-2" style={{ borderColor: 'var(--border-strong)' }}>
+    <div className="pt-4 sm:pt-5 border-t-2" style={{ borderColor: 'var(--border-strong)' }}>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
         {/* 左栏 5 列：编号 + 标题 + 核心指标卡 */}
         <RevealBlock className="lg:col-span-5 flex flex-col justify-between gap-5">

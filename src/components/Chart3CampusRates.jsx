@@ -6,7 +6,7 @@ import { PosterTriggerButton } from './MotionPrimitives.jsx';
 export default function Chart3CampusRates({ data, hustSurvey, onOpenPoster }) {
   const [activeCampus, setActiveCampus] = useState(data.campuses[4]);
   const chartRef = useRef(null);
-  const inView = useInView(chartRef, { once: true, margin: '-40px' });
+  const inView = useInView(chartRef, { once: true, amount: 0.05 });
 
   const maxAxis = 70;
   const meanPct = (data.meanValue / maxAxis) * 100; // 54.6 / 70 = 78.0%

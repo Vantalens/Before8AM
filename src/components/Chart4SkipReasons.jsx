@@ -6,7 +6,7 @@ import { PosterTriggerButton } from './MotionPrimitives.jsx';
 export default function Chart4SkipReasons({ data, onOpenPoster }) {
   const [selectedCohort, setSelectedCohort] = useState('all');
   const chartRef = useRef(null);
-  const inView = useInView(chartRef, { once: true, margin: '-40px' });
+  const inView = useInView(chartRef, { once: true, amount: 0.05 });
 
   const visibleCohorts =
     selectedCohort === 'all'

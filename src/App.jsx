@@ -2,13 +2,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import NavbarPill from './components/NavbarPill.jsx';
 import HeroBreakfastTable from './components/HeroBreakfastTable.jsx';
-import { ChapterNarrative } from './components/MotionPrimitives.jsx';
+import { ChapterSidebar } from './components/MotionPrimitives.jsx';
 import MorningMathSimulator from './components/MorningMathSimulator.jsx';
 import Chart1AwarenessGap from './components/Chart1AwarenessGap.jsx';
 import Chart2QualityParadox from './components/Chart2QualityParadox.jsx';
 import Chart3CampusRates from './components/Chart3CampusRates.jsx';
 import Chart4SkipReasons from './components/Chart4SkipReasons.jsx';
-import ClosingResonanceAndMindmap from './components/ClosingResonanceAndMindmap.jsx';
+import ClosingResonanceAndMindmap, {
+  PersonaTicketLab
+} from './components/ClosingResonanceAndMindmap.jsx';
 import OriginalPostersModal from './components/OriginalPostersModal.jsx';
 
 const SECTION_IDS = [
@@ -29,7 +31,7 @@ export default function App() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true
     });
@@ -65,7 +67,7 @@ export default function App() {
             }
           });
         },
-        { rootMargin: '-28% 0px -55% 0px', threshold: 0 }
+        { rootMargin: '-25% 0px -55% 0px', threshold: 0 }
       );
       obs.observe(el);
       observers.push(obs);
@@ -77,7 +79,6 @@ export default function App() {
     const target = document.getElementById(id);
     if (!target) return;
     if (lenisRef.current) {
-      // Lenis 自动读取目标元素的 CSS scroll-margin-top，无需额外叠加负 offset
       lenisRef.current.scrollTo(target, { offset: 0 });
     } else {
       target.scrollIntoView({ behavior: 'smooth' });
@@ -123,7 +124,6 @@ export default function App() {
     <div className="min-h-screen relative selection:bg-amber-300 selection:text-stone-950">
       <div className="paper-grain" />
 
-      {/* 顶部吸顶毛玻璃导航栏（不遮挡正文与餐桌任何卡片） */}
       <NavbarPill
         activeSection={activeSection}
         onJump={handleJump}
@@ -132,44 +132,87 @@ export default function App() {
         onOpenGallery={() => openPoster(0)}
       />
 
-      {/* 00 首屏：紧凑报头 + 左右齐平导语区 + 4x2 等高互动早餐桌 */}
       <HeroBreakfastTable
         meta={content.meta}
         tableData={content.breakfastTable}
         onStartReading={() => handleJump('chapter-arithmetic')}
       />
 
-      {/* 统一 master-container 栅格的章节与图表流（紧凑连贯的板块间距，匹配 55px 顶部导航留白） */}
-      <main className="master-container space-y-8 sm:space-y-10">
-        <section id="chapter-arithmetic" className="scroll-mt-[64px]">
-          <ChapterNarrative chapter={content.chapters.block1} index={1} />
-          <MorningMathSimulator simData={content.morningSimulator} />
+      {/* 宽屏双栏杂志跨页式主版心（左4列正文 + 右8列交互图表并排，每一屏高度严格适配带鱼屏/笔记本视口） */}
+      <main className="master-container space-y-8 pt-2">
+        {/* 01 生存算术：左叙事 + 右 07:40 早八算术交互沙盘（单屏同览） */}
+        <section
+          id="chapter-arithmetic"
+          className="scroll-mt-[56px] grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+        >
+          <div className="lg:col-span-4">
+            <ChapterSidebar chapter={content.chapters.block1} index={1} />
+          </div>
+          <div className="lg:col-span-8">
+            <MorningMathSimulator simData={content.morningSimulator} />
+          </div>
         </section>
 
-        <section id="chapter-time" className="scroll-mt-[64px]">
-          <ChapterNarrative chapter={content.chapters.block2} index={2} />
-          <Chart1AwarenessGap data={content.charts.chart1} onOpenPoster={openPoster} />
+        {/* 02 时间剥夺：第一屏（左叙事 + 右核心图一），紧接第二屏（宽屏 2x3 核心图四） */}
+        <section id="chapter-time" className="scroll-mt-[56px] space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div className="lg:col-span-4">
+              <ChapterSidebar chapter={content.chapters.block2} index={2} />
+            </div>
+            <div className="lg:col-span-8">
+              <Chart1AwarenessGap data={content.charts.chart1} onOpenPoster={openPoster} />
+            </div>
+          </div>
+
           <Chart4SkipReasons data={content.charts.chart4} onOpenPoster={openPoster} />
         </section>
 
-        <section id="chapter-quality" className="scroll-mt-[64px]">
-          <ChapterNarrative chapter={content.chapters.block3} index={3} />
-          <Chart2QualityParadox data={content.charts.chart2} onOpenPoster={openPoster} />
+        {/* 03 质量降级：左叙事 + 右核心图二（含周末悖论，单屏同览） */}
+        <section
+          id="chapter-quality"
+          className="scroll-mt-[56px] grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+        >
+          <div className="lg:col-span-4">
+            <ChapterSidebar chapter={content.chapters.block3} index={3} />
+          </div>
+          <div className="lg:col-span-8">
+            <Chart2QualityParadox data={content.charts.chart2} onOpenPoster={openPoster} />
+          </div>
         </section>
 
-        <section id="chapter-campus" className="scroll-mt-[64px]">
-          <ChapterNarrative chapter={content.chapters.block4} index={4} />
-          <Chart3CampusRates
-            data={content.charts.chart3}
-            hustSurvey={content.hustSurvey}
-            onOpenPoster={openPoster}
-          />
+        {/* 04 高校横评：左叙事 + 右核心图三（单屏同览） */}
+        <section
+          id="chapter-campus"
+          className="scroll-mt-[56px] grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+        >
+          <div className="lg:col-span-4">
+            <ChapterSidebar chapter={content.chapters.block4} index={4} />
+          </div>
+          <div className="lg:col-span-8">
+            <Chart3CampusRates
+              data={content.charts.chart3}
+              hustSurvey={content.hustSurvey}
+              onOpenPoster={openPoster}
+            />
+          </div>
         </section>
 
-        <section id="chapter-deficit" className="scroll-mt-[64px]">
-          <ChapterNarrative chapter={content.chapters.block5} index={5} />
+        {/* 05 总结升华：第一屏（左叙事与结语金句 + 右晨间共鸣票根），紧接第二屏（导图 + 原版海报画廊 + 文献） */}
+        <section id="chapter-deficit" className="scroll-mt-[56px] space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div className="lg:col-span-5">
+              <ChapterSidebar
+                chapter={content.chapters.block5}
+                index={5}
+                pullQuote={content.chapters.block5.pullQuote}
+              />
+            </div>
+            <div className="lg:col-span-7">
+              <PersonaTicketLab />
+            </div>
+          </div>
+
           <ClosingResonanceAndMindmap
-            pullQuote={content.chapters.block5.pullQuote}
             mindMap={content.mindMap}
             references={content.references}
             posters={posters}

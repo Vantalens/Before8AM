@@ -13,9 +13,6 @@ import {
 } from 'lucide-react';
 import BreakfastIllustration from './BreakfastIllustrations.jsx';
 
-/**
- * 统一高度、顶部基线严格对齐、单行标题无孤字的餐点交互卡片
- */
 function DishCard({ item, isSelected, isFocused, onPoke, categoryLabels }) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
@@ -36,7 +33,7 @@ function DishCard({ item, isSelected, isFocused, onPoke, categoryLabels }) {
       animate={{
         rotateX: tilt.x,
         rotateY: tilt.y,
-        y: isSelected ? -3 : 0
+        y: isSelected ? -2 : 0
       }}
       transition={{ type: 'spring', stiffness: 340, damping: 24 }}
       style={{
@@ -48,9 +45,8 @@ function DishCard({ item, isSelected, isFocused, onPoke, categoryLabels }) {
           ? 'var(--accent-amber)'
           : 'var(--border-ink)'
       }}
-      className="group h-full flex flex-col items-center justify-between p-3 rounded-2xl border-2 text-left cursor-pointer transition-shadow hover:shadow-lg"
+      className="group h-full flex flex-col items-center justify-between p-2.5 sm:p-3 rounded-2xl border-2 text-left cursor-pointer transition-shadow hover:shadow-lg"
     >
-      {/* 顶部水平对齐栏：左侧耗时 + 右侧加号/勾选 */}
       <div className="w-full flex items-center justify-between gap-1">
         <span
           className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums"
@@ -75,16 +71,14 @@ function DishCard({ item, isSelected, isFocused, onPoke, categoryLabels }) {
         </span>
       </div>
 
-      {/* 手绘矢量插画 */}
       <motion.div
-        animate={isFocused ? { scale: [1, 1.1, 1.03], rotate: [0, -2.5, 2, 0] } : { scale: 1 }}
-        transition={{ duration: 0.4 }}
-        className="my-1.5"
+        animate={isFocused ? { scale: [1, 1.08, 1.02], rotate: [0, -2, 2, 0] } : { scale: 1 }}
+        transition={{ duration: 0.38 }}
+        className="my-0.5"
       >
-        <BreakfastIllustration id={item.id} className="w-18 h-18 sm:w-20 sm:h-20 drop-shadow-xs" />
+        <BreakfastIllustration id={item.id} className="w-15 h-15 sm:w-16 sm:h-16 drop-shadow-xs" />
       </motion.div>
 
-      {/* 底部单行品名 + 营养标签 */}
       <div className="w-full text-center">
         <div className="font-editorial font-bold text-[13px] sm:text-sm tracking-tight whitespace-nowrap truncate">
           {item.name}
@@ -93,7 +87,7 @@ function DishCard({ item, isSelected, isFocused, onPoke, categoryLabels }) {
           {item.categories.map((cat) => (
             <span
               key={cat}
-              className="px-1.5 py-0.5 rounded text-[10px] font-bold leading-none"
+              className="px-1.5 py-0.5 rounded text-[9.5px] font-bold leading-none"
               style={{
                 backgroundColor: `${categoryLabels[cat]?.color}18`,
                 color: categoryLabels[cat]?.color
@@ -135,26 +129,22 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
   const isQualified = coveredCategories.length >= 3;
 
   return (
-    <header id="hero-table" className="scroll-mt-[56px] relative pt-4 sm:pt-5 pb-5 sm:pb-6 overflow-hidden">
-      {/* 柔和晨光氛围背景 */}
+    <header id="hero-table" className="scroll-mt-[52px] relative pt-3 pb-4 overflow-hidden">
       <div
         className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full blur-3xl opacity-20"
         style={{ background: 'radial-gradient(circle, var(--accent-amber), transparent 70%)' }}
       />
 
       <div className="master-container">
-        {/* 紧凑精致的双线报头 Masthead */}
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="border-t-[3px] border-b py-2.5 sm:py-3 mb-6 sm:mb-7"
+        {/* 紧凑双线报头 Masthead */}
+        <div
+          className="border-t-2 border-b py-1.5 sm:py-2 mb-3.5"
           style={{ borderColor: 'var(--ink-primary)' }}
         >
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs">
-            <div className="flex items-center gap-2.5 font-semibold tracking-wider" style={{ color: 'var(--ink-secondary)' }}>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-1 text-xs">
+            <div className="flex items-center gap-2 font-semibold tracking-wider" style={{ color: 'var(--ink-secondary)' }}>
               <span
-                className="px-2 py-0.5 font-bold text-white rounded-xs text-[11px]"
+                className="px-2 py-0.5 font-bold text-white rounded-xs text-[10.5px]"
                 style={{ backgroundColor: 'var(--accent-red)' }}
               >
                 {meta.issue}
@@ -162,36 +152,31 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
               <span>{meta.affiliation}</span>
             </div>
 
-            <div className="text-center">
-              <div className="font-editorial text-lg sm:text-xl font-black tracking-[0.3em]">
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-editorial text-base sm:text-lg font-black tracking-[0.28em]">
                 {meta.journalName}
-              </div>
-              <div
-                className="font-display-en text-[9.5px] tracking-[0.24em] uppercase"
+              </span>
+              <span
+                className="hidden md:inline font-display-en text-[9.5px] tracking-[0.2em] uppercase"
                 style={{ color: 'var(--ink-muted)' }}
               >
                 {meta.journalEn}
-              </div>
+              </span>
             </div>
 
-            <div className="font-semibold tracking-wider" style={{ color: 'var(--ink-secondary)' }}>
+            <div className="font-semibold tracking-wider text-[11.5px]" style={{ color: 'var(--ink-secondary)' }}>
               {meta.dateText}
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* 主标题（左 7 列）与核心数据速览卡（右 5 列）顶底对齐 */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-7 sm:mb-8">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 flex flex-col justify-between"
-          >
+        {/* 主标题（左 7 列）与三项核心数据速览卡（右 5 列）紧凑并置 */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch mb-4">
+          <div className="lg:col-span-7 flex flex-col justify-between">
             <div>
-              <div className="inline-flex flex-wrap items-center gap-2 mb-3">
+              <div className="inline-flex flex-wrap items-center gap-2 mb-1.5">
                 <span
-                  className="px-3 py-0.5 rounded-full text-xs font-bold tracking-wider"
+                  className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider"
                   style={{
                     backgroundColor: 'var(--accent-amber-soft)',
                     color: 'var(--accent-amber)',
@@ -202,109 +187,92 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
                 </span>
               </div>
 
-              <h1 className="font-editorial font-black leading-[1.12] tracking-tight">
-                <span className="text-3xl sm:text-5xl lg:text-[3.35rem] mr-2 sm:mr-3 inline-block">
+              <h1 className="font-editorial font-black leading-[1.1] tracking-tight">
+                <span className="text-3xl sm:text-4xl xl:text-[2.75rem] mr-2.5 inline-block">
                   {meta.titleQuestion}
                 </span>
-                <span className="relative inline-block text-3xl sm:text-5xl lg:text-[3.35rem]" style={{ color: 'var(--accent-red)' }}>
+                <span
+                  className="relative inline-block text-3xl sm:text-4xl xl:text-[2.75rem]"
+                  style={{ color: 'var(--accent-red)' }}
+                >
                   {meta.titleMain}
-                  <motion.svg
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.95, delay: 0.45, ease: 'easeOut' }}
-                    viewBox="0 0 320 14"
-                    className="w-full h-2.5 sm:h-3 mt-0.5"
-                    fill="none"
-                  >
-                    <motion.path
-                      d="M4 10 C85 3, 225 3, 316 10"
-                      stroke="var(--accent-amber)"
-                      strokeWidth="4.5"
-                      strokeLinecap="round"
-                    />
-                  </motion.svg>
                 </span>
               </h1>
             </div>
 
             <p
-              className="mt-3 text-sm sm:text-[15.5px] leading-[1.78] max-w-2xl"
+              className="mt-2 text-xs sm:text-[14.5px] leading-[1.68] max-w-3xl"
               style={{ color: 'var(--ink-secondary)' }}
             >
               {meta.subtitle}
             </p>
-          </motion.div>
+          </div>
 
-          {/* 右侧核心反差速览卡（修复右下角水彩图压字问题，与左栏上下齐平） */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
-          >
-            <div className="h-full stamp-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
-              <div className="flex items-center justify-between gap-2 mb-2.5">
-                <span className="text-xs font-bold tracking-widest uppercase" style={{ color: 'var(--accent-red)' }}>
-                  ◆ 核心数据反差 · DATA SNAPSHOT
+          <div className="lg:col-span-5">
+            <div className="h-full stamp-card rounded-2xl px-4 py-3 flex flex-col justify-between">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <span className="text-[11px] font-bold tracking-widest uppercase" style={{ color: 'var(--accent-red)' }}>
+                  ◆ 核心数据速览 · DATA SNAPSHOT
                 </span>
-                <img
-                  src="./assets/posters/watercolor-plate.png"
-                  alt="水彩早餐盘"
-                  className="w-8 h-8 object-cover rounded-full border shrink-0"
-                  style={{ borderColor: 'var(--border-strong)' }}
-                />
+                <button
+                  type="button"
+                  onClick={onStartReading}
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold cursor-pointer transition hover:opacity-85"
+                  style={{
+                    backgroundColor: 'var(--accent-red)',
+                    color: '#fff'
+                  }}
+                >
+                  <span>进入 07:40 早八现场</span>
+                  <ChevronDown className="w-3 h-3" />
+                </button>
               </div>
 
               <div className="grid grid-cols-3 gap-2.5 my-auto">
-                <div className="p-2.5 sm:p-3 rounded-xl" style={{ backgroundColor: 'var(--bg-elevated)' }}>
+                <div className="py-2 px-2.5 rounded-xl" style={{ backgroundColor: 'var(--bg-elevated)' }}>
                   <div className="font-editorial text-xl sm:text-2xl font-black tabular-nums leading-none" style={{ color: 'var(--accent-blue)' }}>
                     96%
                   </div>
-                  <div className="text-[11px] mt-1.5 leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                  <div className="text-[11px] mt-1 leading-tight" style={{ color: 'var(--ink-secondary)' }}>
                     清楚不吃有害
                   </div>
                 </div>
-                <div className="p-2.5 sm:p-3 rounded-xl" style={{ backgroundColor: 'var(--bg-elevated)' }}>
+                <div className="py-2 px-2.5 rounded-xl" style={{ backgroundColor: 'var(--bg-elevated)' }}>
                   <div className="font-editorial text-xl sm:text-2xl font-black tabular-nums leading-none" style={{ color: 'var(--accent-red)' }}>
                     54.6%
                   </div>
-                  <div className="text-[11px] mt-1.5 leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                  <div className="text-[11px] mt-1 leading-tight" style={{ color: 'var(--ink-secondary)' }}>
                     高校每日吃均值
                   </div>
                 </div>
-                <div className="p-2.5 sm:p-3 rounded-xl" style={{ backgroundColor: 'var(--bg-elevated)' }}>
+                <div className="py-2 px-2.5 rounded-xl" style={{ backgroundColor: 'var(--bg-elevated)' }}>
                   <div className="font-editorial text-xl sm:text-2xl font-black tabular-nums leading-none" style={{ color: 'var(--accent-amber)' }}>
                     55.3%
                   </div>
-                  <div className="text-[11px] mt-1.5 leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+                  <div className="text-[11px] mt-1 leading-tight" style={{ color: 'var(--ink-secondary)' }}>
                     仅含 1–2 类食物
                   </div>
                 </div>
               </div>
-
-              <p className="text-[11.5px] mt-2.5 leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-                先在下方餐桌戳一戳你今天吃了什么，再向下滚动揭开背后的「时间贫困」账本。
-              </p>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* 互动主舞台：「戳一戳」早八早餐餐桌（左右双栏等高齐底） */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="editorial-card rounded-3xl p-4 sm:p-6 halftone-bg"
-        >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 mb-4 sm:mb-5">
-            <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase mb-0.5" style={{ color: 'var(--accent-red)' }}>
+        {/* 互动主舞台：「戳一戳」早八早餐餐桌（宽屏一屏完整呈现） */}
+        <div className="editorial-card rounded-3xl p-4 sm:p-5 halftone-bg">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className="inline-flex items-center gap-1 text-xs font-bold tracking-wider uppercase"
+                style={{ color: 'var(--accent-red)' }}
+              >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>{tableData.promptBadge}</span>
-              </div>
-              <p className="text-xs" style={{ color: 'var(--ink-secondary)' }}>
+                {tableData.promptBadge}
+              </span>
+              <span className="hidden sm:inline text-xs" style={{ color: 'var(--border-strong)' }}>|</span>
+              <span className="text-xs" style={{ color: 'var(--ink-secondary)' }}>
                 {tableData.promptHint}
-              </p>
+              </span>
             </div>
 
             <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
@@ -314,7 +282,7 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
                   setSelectedIds(['hot-dry-noodles']);
                   setFocusedItem(items[0]);
                 }}
-                className="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-opacity hover:opacity-85"
+                className="px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition-opacity hover:opacity-85"
                 style={{
                   backgroundColor: 'var(--bg-elevated)',
                   color: 'var(--ink-primary)',
@@ -326,7 +294,7 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
               <button
                 type="button"
                 onClick={() => setSelectedIds([])}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-opacity hover:opacity-85"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition-opacity hover:opacity-85"
                 style={{
                   backgroundColor: 'var(--bg-card)',
                   color: 'var(--ink-secondary)',
@@ -339,9 +307,8 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
             </div>
           </div>
 
-          {/* 12 列网格：左侧 7 列 4x2 等高网格，右侧 5 列 flex-col 等高撑满 */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 auto-rows-fr gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 auto-rows-fr gap-2.5">
               {items.map((item) => (
                 <DishCard
                   key={item.id}
@@ -354,24 +321,23 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
               ))}
             </div>
 
-            {/* 右侧：被戳中食物的弹出情报卡 + 我的今日餐盘实时营养诊断 */}
-            <div className="lg:col-span-5 flex flex-col gap-3.5">
+            <div className="lg:col-span-5 flex flex-col gap-3">
               <AnimatePresence mode="wait">
                 {focusedItem && (
                   <motion.div
                     key={`${focusedItem.id}-${pokeCount}`}
-                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.98 }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                    className="stamp-card rounded-2xl p-4 sm:p-4.5 flex-1 flex flex-col justify-between"
+                    className="stamp-card rounded-2xl p-3.5 sm:p-4 flex-1 flex flex-col justify-between"
                   >
-                    <div className="flex items-start justify-between gap-2.5">
-                      <div className="flex items-center gap-3">
-                        <BreakfastIllustration id={focusedItem.id} className="w-14 h-14 shrink-0" />
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <BreakfastIllustration id={focusedItem.id} className="w-12 h-12 shrink-0" />
                         <div>
                           <span
-                            className="inline-block px-2 py-0.5 rounded text-[10px] font-bold mb-1"
+                            className="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold mb-0.5"
                             style={{
                               backgroundColor: 'var(--accent-red-soft)',
                               color: 'var(--accent-red)'
@@ -379,12 +345,9 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
                           >
                             {focusedItem.portableTag}
                           </span>
-                          <h3 className="font-editorial text-lg font-black leading-tight">
+                          <h3 className="font-editorial text-base sm:text-lg font-black leading-tight">
                             {focusedItem.name}
                           </h3>
-                          <p className="font-display-en text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                            {focusedItem.en}
-                          </p>
                         </div>
                       </div>
                       <span
@@ -400,7 +363,7 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
                     </div>
 
                     <p
-                      className="my-3 text-xs leading-relaxed p-3 rounded-xl"
+                      className="my-2 text-xs leading-relaxed p-2.5 rounded-xl"
                       style={{
                         backgroundColor: 'var(--bg-elevated)',
                         color: 'var(--ink-primary)'
@@ -419,15 +382,14 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
                 )}
               </AnimatePresence>
 
-              {/* 我的今日餐盘：膳食指南 ≥3 类食物实时测评仪 */}
               <div
-                className="rounded-2xl p-4 border-2 flex flex-col justify-between"
+                className="rounded-2xl p-3.5 border-2 flex flex-col justify-between"
                 style={{
                   backgroundColor: 'var(--bg-card)',
                   borderColor: isQualified ? 'var(--accent-green)' : 'var(--border-strong)'
                 }}
               >
-                <div className="flex items-center justify-between gap-2 mb-2.5">
+                <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="text-xs font-bold tracking-wide" style={{ color: 'var(--ink-primary)' }}>
                     我的今日餐盘 · 营养多样性诊断
                   </span>
@@ -442,15 +404,13 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
                   </span>
                 </div>
 
-                {/* 四大膳食类别点亮槽 */}
-                <div className="grid grid-cols-4 gap-1.5 mb-2.5">
+                <div className="grid grid-cols-4 gap-1.5 mb-2">
                   {Object.entries(categoryLabels).map(([key, info]) => {
                     const active = coveredCategories.includes(key);
                     return (
-                      <motion.div
+                      <div
                         key={key}
-                        animate={{ scale: active ? [0.97, 1.03, 1] : 1 }}
-                        className="py-1.5 px-1 rounded-xl text-center border transition-all"
+                        className="py-1 px-1 rounded-lg text-center border transition-all"
                         style={{
                           backgroundColor: active ? `${info.color}18` : 'var(--bg-paper)',
                           borderColor: active ? info.color : 'var(--border-ink)',
@@ -460,16 +420,15 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
                         <div className="text-[11px] font-bold whitespace-nowrap" style={{ color: active ? info.color : 'var(--ink-muted)' }}>
                           {info.name}
                         </div>
-                        <div className="text-[9.5px] tabular-nums mt-0.5" style={{ color: 'var(--ink-muted)' }}>
+                        <div className="text-[9.5px] tabular-nums" style={{ color: 'var(--ink-muted)' }}>
                           {info.rate}
                         </div>
-                      </motion.div>
+                      </div>
                     );
                   })}
                 </div>
 
-                {/* 实时诊断结论 */}
-                <div className="flex items-start gap-2 text-[11.5px] leading-relaxed">
+                <div className="flex items-start gap-1.5 text-[11.5px] leading-snug">
                   {selectedItems.length === 0 ? (
                     <>
                       <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: 'var(--accent-red)' }} />
@@ -481,14 +440,14 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
                     <>
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: 'var(--accent-green)' }} />
                       <span style={{ color: 'var(--ink-secondary)' }}>
-                        <strong>膳食多样性达标！</strong>集齐 {coveredCategories.length} 类食物，击败全国 <strong>55.3%</strong> 人群（总耗时约 <strong>{totalMinutes} 分钟</strong>）。
+                        <strong>多样性达标！</strong>集齐 {coveredCategories.length} 类食物，击败全国 <strong>55.3%</strong> 人群（总耗时约 <strong>{totalMinutes} 分钟</strong>）。
                       </span>
                     </>
                   ) : (
                     <>
                       <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: 'var(--accent-amber)' }} />
                       <span style={{ color: 'var(--ink-secondary)' }}>
-                        <strong>落入 55.3% 单一区间：</strong>《膳食指南》建议至少含 3 类食物，当前仅 {coveredCategories.length} 类（约 {totalMinutes} 分钟），再戳一份蔬果或奶豆试试？
+                        <strong>落入 55.3% 单一区间：</strong>《膳食指南》建议至少含 3 类食物，当前仅 {coveredCategories.length} 类（约 {totalMinutes} 分钟）。
                       </span>
                     </>
                   )}
@@ -496,25 +455,6 @@ export default function HeroBreakfastTable({ meta, tableData, onStartReading }) 
               </div>
             </div>
           </div>
-        </motion.div>
-
-        {/* 向下滚动引导按钮 */}
-        <div className="mt-5 text-center">
-          <motion.button
-            type="button"
-            onClick={onStartReading}
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider cursor-pointer border"
-            style={{
-              backgroundColor: 'var(--bg-card)',
-              color: 'var(--ink-secondary)',
-              borderColor: 'var(--border-ink)'
-            }}
-          >
-            <span>向下滚动 · 进入 07:40 早八现场</span>
-            <ChevronDown className="w-3.5 h-3.5" style={{ color: 'var(--accent-red)' }} />
-          </motion.button>
         </div>
       </div>
     </header>

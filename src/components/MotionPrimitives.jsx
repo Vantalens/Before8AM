@@ -1,20 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, animate } from 'framer-motion';
-import { Image as ImageIcon, ArrowUpRight } from 'lucide-react';
+import { Image as ImageIcon, ArrowUpRight, Quote } from 'lucide-react';
 
 /**
- * 视口触发丝滑跳字计数器（响应迅速，杜绝滚动后长时间停留在半途数字）
+ * 视口触发丝滑跳字计数器
  */
 export function AnimatedNumber({
   value,
   decimals = 0,
   suffix = '',
   prefix = '',
-  duration = 0.75,
+  duration = 0.7,
   className = ''
 }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-20px' });
+  const isInView = useInView(ref, { once: true, amount: 0.05 });
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
@@ -37,15 +37,15 @@ export function AnimatedNumber({
 }
 
 /**
- * 通用渐显容器（进入视口即刻响应，避免滚动初段出现空白区）
+ * 通用渐显容器
  */
-export function RevealBlock({ children, delay = 0, y = 12, className = '' }) {
+export function RevealBlock({ children, delay = 0, y = 10, className = '' }) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -54,89 +54,94 @@ export function RevealBlock({ children, delay = 0, y = 12, className = '' }) {
 }
 
 /**
- * 编辑部 5:7 对称平衡双栏章节叙事组件
+ * 宽屏左栏叙事组件（与右侧交互图表并排构成单屏「左文右图」杂志跨页布局）：
+ * 充分利用宽屏横向空间，将每个章节的总高度控制在 ~540–620px 内，一屏完整显示不裁切。
  */
-export function ChapterNarrative({ chapter, index }) {
+export function ChapterSidebar({ chapter, index, pullQuote }) {
   return (
-    <div className="pt-4 sm:pt-5 border-t-2" style={{ borderColor: 'var(--border-strong)' }}>
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-        {/* 左栏 5 列：编号 + 标题 + 核心指标卡 */}
-        <RevealBlock className="lg:col-span-5 flex flex-col justify-between gap-5">
-          <div>
-            <div className="flex items-center gap-2.5 mb-3">
+    <RevealBlock className="h-full flex flex-col justify-between gap-4 p-5 sm:p-6 rounded-3xl editorial-card">
+      <div>
+        <div className="flex items-center justify-between gap-2 mb-2.5">
+          <span
+            className="inline-flex items-center px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.14em] uppercase border"
+            style={{
+              color: 'var(--accent-red)',
+              borderColor: 'var(--accent-red)',
+              backgroundColor: 'var(--accent-red-soft)'
+            }}
+          >
+            {chapter.kicker}
+          </span>
+          <span className="font-display-en text-xs font-bold tracking-widest" style={{ color: 'var(--ink-muted)' }}>
+            / 0{index}
+          </span>
+        </div>
+
+        <h2 className="font-editorial text-xl sm:text-2xl xl:text-[1.62rem] font-black leading-[1.26] tracking-tight mb-3.5">
+          {chapter.heading}
+        </h2>
+
+        {chapter.leadStat && (
+          <div
+            className="p-3 sm:p-3.5 rounded-2xl border-l-4 mb-3.5 flex items-center gap-3"
+            style={{
+              backgroundColor: 'var(--bg-elevated)',
+              borderLeftColor: 'var(--accent-red)'
+            }}
+          >
+            <div className="shrink-0">
               <span
-                className="inline-flex items-center px-2.5 py-0.5 text-[11px] font-bold tracking-[0.16em] uppercase border"
-                style={{
-                  color: 'var(--accent-red)',
-                  borderColor: 'var(--accent-red)',
-                  backgroundColor: 'var(--accent-red-soft)'
-                }}
+                className="font-editorial text-2xl sm:text-3xl font-black tabular-nums leading-none"
+                style={{ color: 'var(--accent-red)' }}
               >
-                {chapter.kicker}
+                {chapter.leadStat.value}
               </span>
-              <span className="font-display-en text-xs font-bold tracking-widest" style={{ color: 'var(--ink-muted)' }}>
-                / 0{index}
+              <span className="text-xs font-bold ml-1" style={{ color: 'var(--ink-primary)' }}>
+                {chapter.leadStat.unit}
               </span>
             </div>
-
-            <h2 className="font-editorial text-2xl sm:text-3xl lg:text-[1.95rem] font-black leading-[1.28] tracking-tight">
-              {chapter.heading}
-            </h2>
+            <div className="h-7 w-px shrink-0" style={{ backgroundColor: 'var(--border-strong)' }} />
+            <p className="text-[11.5px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
+              {chapter.leadStat.caption}
+            </p>
           </div>
+        )}
 
-          {chapter.leadStat && (
-            <div
-              className="stamp-card p-4 sm:p-5 rounded-2xl relative overflow-hidden"
-              style={{ backgroundColor: 'var(--bg-elevated)' }}
-            >
-              <div
-                className="absolute top-0 left-0 bottom-0 w-1.5"
-                style={{ backgroundColor: 'var(--accent-red)' }}
-              />
-              <div className="pl-2.5 flex items-center justify-between gap-4">
-                <div>
-                  <div className="flex items-baseline gap-1.5">
-                    <span
-                      className="font-editorial text-3xl sm:text-4xl font-black tabular-nums leading-none"
-                      style={{ color: 'var(--accent-red)' }}
-                    >
-                      {chapter.leadStat.value}
-                    </span>
-                    <span
-                      className="text-xs sm:text-sm font-bold"
-                      style={{ color: 'var(--ink-primary)' }}
-                    >
-                      {chapter.leadStat.unit}
-                    </span>
-                  </div>
-                  <p className="text-xs mt-2 leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                    {chapter.leadStat.caption}
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-        </RevealBlock>
-
-        {/* 右栏 7 列：黄金阅读行宽正文（~34–38 汉字/行） */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="space-y-2.5">
           {chapter.paragraphs.map((p, idx) => (
-            <RevealBlock key={idx} delay={0.06 * (idx + 1)}>
-              <p
-                className={`text-[15.5px] sm:text-[16.5px] leading-[1.88] tracking-[0.01em] ${
-                  idx === 0
-                    ? 'first-letter:text-3xl first-letter:font-editorial first-letter:font-black first-letter:mr-1.5 first-letter:leading-none'
-                    : ''
-                }`}
-                style={{ color: 'var(--ink-primary)' }}
-              >
-                {p}
-              </p>
-            </RevealBlock>
+            <p
+              key={idx}
+              className={`text-[14px] xl:text-[14.8px] leading-[1.76] tracking-[0.01em] ${
+                idx === 0
+                  ? 'first-letter:text-2xl first-letter:font-editorial first-letter:font-black first-letter:mr-1 first-letter:leading-none'
+                  : ''
+              }`}
+              style={{ color: 'var(--ink-primary)' }}
+            >
+              {p}
+            </p>
           ))}
         </div>
       </div>
-    </div>
+
+      {pullQuote && (
+        <div
+          className="mt-2 p-3.5 rounded-2xl border relative overflow-hidden"
+          style={{
+            backgroundColor: 'var(--bg-elevated)',
+            borderColor: 'var(--border-strong)'
+          }}
+        >
+          <Quote
+            className="w-8 h-8 absolute -top-1 -left-1 opacity-15"
+            style={{ color: 'var(--accent-red)' }}
+          />
+          <p className="relative z-10 font-editorial text-sm sm:text-[15px] font-black leading-relaxed">
+            “{pullQuote}”
+          </p>
+        </div>
+      )}
+    </RevealBlock>
   );
 }
 
@@ -150,7 +155,7 @@ export function PosterTriggerButton({ onClick, label = '查看原版手绘海报
       whileHover={{ y: -1.5, scale: 1.02 }}
       whileTap={{ scale: 0.97 }}
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer shrink-0 transition-colors"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer shrink-0 transition-colors"
       style={{
         backgroundColor: 'var(--bg-elevated)',
         color: 'var(--ink-primary)',

@@ -17,10 +17,10 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
   const inView = useInView(chartRef, { once: true, amount: 0.05 });
 
   return (
-    <div ref={chartRef} className="editorial-card rounded-3xl p-5 sm:p-7 mt-7">
+    <div ref={chartRef} className="h-full editorial-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
       {/* 头部 */}
       <div
-        className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-5 border-b"
+        className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b"
         style={{ borderColor: 'var(--border-ink)' }}
       >
         <div>
@@ -40,11 +40,10 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
         <PosterTriggerButton onClick={() => onOpenPoster(1)} />
       </div>
 
-      {/* 左右双图表等高区（统一容器级触发，消除上下条形异步与内部空洞） */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5 items-stretch">
-        {/* 左：四类食物出现频率（统一 0–100% 标尺） */}
+      {/* 左右双图表等高区 */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 mt-4 items-stretch">
         <div
-          className="lg:col-span-6 p-4 sm:p-5 rounded-2xl border flex flex-col justify-between"
+          className="xl:col-span-6 p-4 rounded-2xl border flex flex-col justify-between"
           style={{ backgroundColor: 'var(--bg-paper)', borderColor: 'var(--border-ink)' }}
         >
           <div className="mb-3.5 flex items-baseline justify-between gap-2">
@@ -99,9 +98,8 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
           </div>
         </div>
 
-        {/* 右：一顿早餐包含几类食物（同样采用诚实的 0–100% 比例 + 2x2 对比矩阵卡，彻底消除视觉比例失真与空白） */}
         <div
-          className="lg:col-span-6 p-4 sm:p-5 rounded-2xl border flex flex-col justify-between"
+          className="xl:col-span-6 p-4 rounded-2xl border flex flex-col justify-between"
           style={{ backgroundColor: 'var(--bg-paper)', borderColor: 'var(--border-ink)' }}
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
@@ -254,7 +252,7 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
       </div>
 
       {/* 周末早餐悖论卡片 */}
-      <div className="mt-5 stamp-card rounded-2xl p-4 sm:p-5">
+      <div className="mt-3.5 stamp-card rounded-2xl p-3.5 sm:p-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <div
@@ -331,7 +329,7 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
       </div>
 
       <div
-        className="mt-4 pt-3.5 border-t text-[11px] font-semibold"
+        className="mt-3 pt-2.5 border-t text-[11px] font-semibold"
         style={{ borderColor: 'var(--border-ink)', color: 'var(--ink-muted)' }}
       >
         数据来源：{data.source}

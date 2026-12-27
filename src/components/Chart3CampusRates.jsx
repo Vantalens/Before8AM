@@ -12,9 +12,9 @@ export default function Chart3CampusRates({ data, hustSurvey, onOpenPoster }) {
   const meanPct = (data.meanValue / maxAxis) * 100; // 54.6 / 70 = 78.0%
 
   return (
-    <div ref={chartRef} className="editorial-card rounded-3xl p-5 sm:p-7 mt-7">
+    <div ref={chartRef} className="h-full editorial-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
       <div
-        className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-5 border-b"
+        className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b"
         style={{ borderColor: 'var(--border-ink)' }}
       >
         <div>
@@ -36,7 +36,7 @@ export default function Chart3CampusRates({ data, hustSurvey, onOpenPoster }) {
 
       {/* 主体横轴对比图（精确百分比坐标轴对齐） */}
       <div
-        className="mt-5 p-4 sm:p-6 rounded-2xl border"
+        className="my-4 p-4 sm:p-5 rounded-2xl border flex-1 flex flex-col justify-between"
         style={{ backgroundColor: 'var(--bg-paper)', borderColor: 'var(--border-ink)' }}
       >
         <div
@@ -252,7 +252,7 @@ export default function Chart3CampusRates({ data, hustSurvey, onOpenPoster }) {
 
       {/* 口径排除注释与数据来源 */}
       <div
-        className="mt-4 pt-3.5 border-t text-[11px] space-y-1 leading-relaxed"
+        className="pt-3 border-t text-[11px] space-y-0.5 leading-relaxed"
         style={{ borderColor: 'var(--border-ink)', color: 'var(--ink-muted)' }}
       >
         <p className="flex items-start gap-1.5">

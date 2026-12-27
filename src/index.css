@@ -68,20 +68,20 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* 统一主版心栅格：全站严丝合缝对齐 1080px */
+/* 宽屏自适应编辑部主栅格：充分利用现代宽屏横向空间（94vw，上限1660px），消除两侧大片留白 */
 .master-container {
-  width: 100%;
-  max-width: 1120px;
+  width: min(95vw, 1660px);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
 }
 
 @media (min-width: 640px) {
   .master-container {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    width: min(94vw, 1660px);
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
 }
 

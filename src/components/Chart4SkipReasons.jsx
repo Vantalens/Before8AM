@@ -14,37 +14,40 @@ export default function Chart4SkipReasons({ data, onOpenPoster }) {
       : data.cohorts.filter((c) => c.id === selectedCohort);
 
   return (
-    <div ref={chartRef} className="editorial-card rounded-3xl p-5 sm:p-7 mt-7">
-      {/* 头部 */}
+    <div ref={chartRef} className="editorial-card rounded-3xl p-5 sm:p-6">
+      {/* 头部与单行筛选胶囊整合，大幅压缩纵向高度 */}
       <div
-        className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-5 border-b"
+        className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-4 border-b"
         style={{ borderColor: 'var(--border-ink)' }}
       >
         <div>
-          <span
-            className="inline-block px-2.5 py-0.5 rounded text-xs font-bold tracking-wider mb-1.5"
-            style={{ backgroundColor: 'var(--accent-green-soft)', color: 'var(--accent-green)' }}
-          >
-            {data.badge}
-          </span>
-          <h3 className="font-editorial text-xl sm:text-2xl font-black leading-tight">
-            {data.title}
-          </h3>
-          <p className="text-xs sm:text-[13.5px] mt-1" style={{ color: 'var(--ink-secondary)' }}>
+          <div className="flex flex-wrap items-center gap-2.5 mb-1">
+            <span
+              className="inline-block px-2.5 py-0.5 rounded text-xs font-bold tracking-wider"
+              style={{ backgroundColor: 'var(--accent-green-soft)', color: 'var(--accent-green)' }}
+            >
+              {data.badge}
+            </span>
+            <h3 className="font-editorial text-xl sm:text-2xl font-black leading-tight">
+              {data.title}
+            </h3>
+          </div>
+          <p className="text-xs sm:text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
             {data.subtitle}
           </p>
         </div>
+
         <PosterTriggerButton onClick={() => onOpenPoster(3)} />
       </div>
 
-      {/* 调查样本筛选胶囊（单行等高基线对齐） */}
-      <div className="mt-4 flex flex-wrap items-center gap-1.5">
+      {/* 调查样本筛选胶囊 */}
+      <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
         <span
           className="inline-flex items-center gap-1 text-xs font-bold shrink-0 mr-1"
           style={{ color: 'var(--ink-muted)' }}
         >
           <Filter className="w-3.5 h-3.5" />
-          样本：
+          样本筛选：
         </span>
 
         <button
@@ -59,7 +62,7 @@ export default function Chart4SkipReasons({ data, onOpenPoster }) {
               selectedCohort === 'all' ? 'var(--ink-primary)' : 'var(--border-ink)'
           }}
         >
-          全部并列
+          四组全部并列
         </button>
         {data.cohorts.map((cohort) => {
           const active = selectedCohort === cohort.id;
@@ -87,14 +90,8 @@ export default function Chart4SkipReasons({ data, onOpenPoster }) {
         })}
       </div>
 
-      {/* 紧凑单屏编辑部矩阵表格排布：左 4 列原因与口径注释，右 8 列条形与紧随数值 */}
-      <div
-        className="mt-4 rounded-2xl border divide-y overflow-hidden"
-        style={{
-          backgroundColor: 'var(--bg-paper)',
-          borderColor: 'var(--border-ink)'
-        }}
-      >
+      {/* 宽屏双列（2x3）紧凑矩阵排布：使整张多源对比大图完整收纳进单屏高度内 */}
+      <div className="mt-3.5 grid grid-cols-1 lg:grid-cols-2 gap-3">
         {data.reasons.map((reasonObj) => {
           const entries = visibleCohorts
             .filter((c) => reasonObj.values[c.id] !== undefined)
@@ -106,28 +103,26 @@ export default function Chart4SkipReasons({ data, onOpenPoster }) {
             <motion.div
               layout
               key={reasonObj.category}
-              className="p-3.5 sm:px-5 sm:py-3.5 grid grid-cols-1 lg:grid-cols-12 gap-2.5 lg:gap-5 items-center"
-              style={{ borderColor: 'var(--border-ink)' }}
+              className="p-3.5 sm:p-4 rounded-2xl border flex flex-col justify-between gap-2.5"
+              style={{
+                backgroundColor: 'var(--bg-paper)',
+                borderColor: 'var(--border-ink)'
+              }}
             >
-              {/* 左栏：原因类别 + 口径说明 */}
-              <div className="lg:col-span-4">
-                <h4 className="font-editorial text-sm sm:text-base font-black">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 className="font-editorial text-sm sm:text-[15.5px] font-black">
                   {reasonObj.category}
                 </h4>
-                <p
-                  className="text-[11px] mt-0.5 leading-snug"
-                  style={{ color: 'var(--ink-muted)' }}
-                >
+                <span className="text-[10.5px]" style={{ color: 'var(--ink-muted)' }}>
                   {reasonObj.note}
-                </p>
+                </span>
               </div>
 
-              {/* 右栏：分组条形 + 紧贴数值标签 */}
-              <div className="lg:col-span-8 space-y-1.5">
+              <div className="space-y-1.5">
                 {entries.map((entry, idx) => (
                   <div key={entry.id} className="flex items-center gap-2.5">
                     <div
-                      className="w-28 sm:w-34 text-[11.5px] font-semibold truncate shrink-0"
+                      className="w-28 sm:w-32 text-[11.5px] font-semibold truncate shrink-0"
                       style={{ color: 'var(--ink-secondary)' }}
                     >
                       {entry.name}
@@ -162,29 +157,24 @@ export default function Chart4SkipReasons({ data, onOpenPoster }) {
         })}
       </div>
 
-      {/* 供给侧洞察（修复重复冒号前缀） */}
+      {/* 底部供给侧洞察与来源同行并排，节省纵向空间 */}
       <div
-        className="mt-4 p-3.5 rounded-2xl border-l-4 flex items-start gap-2.5"
-        style={{
-          backgroundColor: 'var(--accent-amber-soft)',
-          borderColor: 'var(--accent-amber)'
-        }}
+        className="mt-3.5 pt-3 border-t flex flex-col xl:flex-row xl:items-center justify-between gap-2 text-xs"
+        style={{ borderColor: 'var(--border-ink)' }}
       >
-        <MessageSquareWarning
-          className="w-4.5 h-4.5 shrink-0 mt-0.5"
-          style={{ color: 'var(--accent-amber)' }}
-        />
-        <p className="text-xs sm:text-[13px] leading-relaxed">
-          <strong>供给侧共振：</strong>
-          {data.extraInsight.replace(/^隐藏线索：/, '')}
-        </p>
-      </div>
-
-      <div
-        className="mt-4 pt-3.5 border-t text-[11px] font-semibold"
-        style={{ borderColor: 'var(--border-ink)', color: 'var(--ink-muted)' }}
-      >
-        数据来源：{data.source}
+        <div className="flex items-center gap-2" style={{ color: 'var(--ink-primary)' }}>
+          <MessageSquareWarning
+            className="w-4 h-4 shrink-0"
+            style={{ color: 'var(--accent-amber)' }}
+          />
+          <span>
+            <strong>供给侧共振：</strong>
+            {data.extraInsight.replace(/^隐藏线索：/, '')}
+          </span>
+        </div>
+        <div className="text-[11px] font-semibold shrink-0" style={{ color: 'var(--ink-muted)' }}>
+          数据来源：{data.source}
+        </div>
       </div>
     </div>
   );

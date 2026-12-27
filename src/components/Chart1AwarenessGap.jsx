@@ -24,10 +24,10 @@ export default function Chart1AwarenessGap({ data, onOpenPoster }) {
   };
 
   return (
-    <div ref={chartRef} className="editorial-card rounded-3xl p-5 sm:p-7 mt-7">
+    <div ref={chartRef} className="h-full editorial-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
       {/* 图表头部 */}
       <div
-        className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-5 border-b"
+        className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b"
         style={{ borderColor: 'var(--border-ink)' }}
       >
         <div>
@@ -48,10 +48,10 @@ export default function Chart1AwarenessGap({ data, onOpenPoster }) {
       </div>
 
       {/* 双面板等高并置：左 百人矩阵（图文左右紧凑排布） + 右 不规律原因与速食仪表 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5 items-stretch">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 my-4 items-stretch flex-1">
         {/* 左面板：认知与行为并置 */}
         <div
-          className="lg:col-span-6 p-4 sm:p-5 rounded-2xl border flex flex-col justify-between"
+          className="xl:col-span-6 p-4 rounded-2xl border flex flex-col justify-between"
           style={{ backgroundColor: 'var(--bg-paper)', borderColor: 'var(--border-ink)' }}
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -152,7 +152,7 @@ export default function Chart1AwarenessGap({ data, onOpenPoster }) {
         </div>
 
         {/* 右面板：不规律原因 + 81% 速食压缩卡（上下紧密衔接无断层） */}
-        <div className="lg:col-span-6 flex flex-col justify-between gap-4">
+        <div className="xl:col-span-6 flex flex-col justify-between gap-3.5">
           <div
             className="p-4 sm:p-5 rounded-2xl border flex-1 flex flex-col justify-between"
             style={{ backgroundColor: 'var(--bg-paper)', borderColor: 'var(--border-ink)' }}
@@ -271,7 +271,7 @@ export default function Chart1AwarenessGap({ data, onOpenPoster }) {
 
       {/* 底部方法论注释与数据来源 */}
       <div
-        className="mt-5 pt-3.5 border-t text-[11px] space-y-1 leading-relaxed"
+        className="pt-3 border-t text-[11px] space-y-0.5 leading-relaxed"
         style={{ borderColor: 'var(--border-ink)', color: 'var(--ink-muted)' }}
       >
         <p className="flex items-start gap-1.5">

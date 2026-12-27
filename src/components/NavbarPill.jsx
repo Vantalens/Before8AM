@@ -36,10 +36,10 @@ export default function NavbarPill({ activeSection, onJump, theme, onToggleTheme
           transformOrigin: '0%',
           background: 'linear-gradient(90deg, var(--accent-red), var(--accent-amber), var(--accent-blue))'
         }}
-        className="h-[3px] w-full"
+        className="h-[2.5px] w-full"
       />
 
-      <div className="master-container h-13 flex items-center justify-between gap-3">
+      <div className="master-container h-11 flex items-center justify-between gap-3">
         {/* 左侧刊名标识 */}
         <button
           type="button"

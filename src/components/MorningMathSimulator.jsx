@@ -43,9 +43,9 @@ export default function MorningMathSimulator({ simData }) {
   const maxAxisMin = 32;
 
   return (
-    <div className="editorial-card rounded-3xl p-5 sm:p-7 mt-7">
+    <div className="h-full editorial-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
       <div
-        className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b"
+        className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b"
         style={{ borderColor: 'var(--border-ink)' }}
       >
         <div>
@@ -96,7 +96,7 @@ export default function MorningMathSimulator({ simData }) {
       </div>
 
       {/* 四种早八策略选择器（标题严格单行无孤字） */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 my-3.5">
         {simData.routes.map((route) => {
           const active = route.id === selectedRouteId;
           return (
@@ -247,7 +247,7 @@ export default function MorningMathSimulator({ simData }) {
       </div>
 
       {/* 制度齿轮弹性开关 */}
-      <div className="mt-4 pt-4 border-t" style={{ borderColor: 'var(--border-ink)' }}>
+      <div className="mt-3.5 pt-3.5 border-t" style={{ borderColor: 'var(--border-ink)' }}>
         <div className="flex items-center gap-1.5 text-xs font-bold mb-2.5" style={{ color: 'var(--accent-blue)' }}>
           <Sparkles className="w-3.5 h-3.5" />
           <span>试着拨动「制度的齿轮」：留出一点校园供餐弹性，这道无解算术题能解开吗？</span>

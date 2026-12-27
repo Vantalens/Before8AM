@@ -139,7 +139,7 @@ export default function App() {
       />
 
       {/* 宽屏双栏杂志跨页式主版心（左4列正文 + 右8列交互图表并排，每一屏高度严格适配带鱼屏/笔记本视口） */}
-      <main className="master-container space-y-8 pt-2">
+      <main className="master-container space-y-11 pt-2">
         {/* 01 生存算术：左叙事 + 右 07:40 早八算术交互沙盘（单屏同览） */}
         <section
           id="chapter-arithmetic"

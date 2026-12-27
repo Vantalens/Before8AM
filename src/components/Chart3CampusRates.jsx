@@ -12,22 +12,24 @@ export default function Chart3CampusRates({ data, hustSurvey, onOpenPoster }) {
   const meanPct = (data.meanValue / maxAxis) * 100; // 54.6 / 70 = 78.0%
 
   return (
-    <div ref={chartRef} className="h-full editorial-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+    <div ref={chartRef} className="h-full editorial-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
       <div
-        className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b"
         style={{ borderColor: 'var(--border-ink)' }}
       >
         <div>
-          <span
-            className="inline-block px-2.5 py-0.5 rounded text-xs font-bold tracking-wider mb-1.5"
-            style={{ backgroundColor: 'var(--accent-blue-soft)', color: 'var(--accent-blue)' }}
-          >
-            {data.badge}
-          </span>
-          <h3 className="font-editorial text-xl sm:text-2xl font-black leading-tight">
-            {data.title}
-          </h3>
-          <p className="text-xs sm:text-[13.5px] mt-1" style={{ color: 'var(--ink-secondary)' }}>
+          <div className="flex flex-wrap items-center gap-2 mb-0.5">
+            <span
+              className="inline-block px-2 py-0.5 rounded text-[11px] font-bold tracking-wider"
+              style={{ backgroundColor: 'var(--accent-blue-soft)', color: 'var(--accent-blue)' }}
+            >
+              {data.badge}
+            </span>
+            <h3 className="font-editorial text-lg sm:text-xl font-black leading-tight">
+              {data.title}
+            </h3>
+          </div>
+          <p className="text-xs" style={{ color: 'var(--ink-secondary)' }}>
             {data.subtitle}
           </p>
         </div>
@@ -36,11 +38,11 @@ export default function Chart3CampusRates({ data, hustSurvey, onOpenPoster }) {
 
       {/* 主体横轴对比图（精确百分比坐标轴对齐） */}
       <div
-        className="my-4 p-4 sm:p-5 rounded-2xl border flex-1 flex flex-col justify-between"
+        className="my-3 p-3.5 sm:p-4 rounded-2xl border flex-1 flex flex-col justify-between"
         style={{ backgroundColor: 'var(--bg-paper)', borderColor: 'var(--border-ink)' }}
       >
         <div
-          className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold mb-4"
+          className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold mb-2.5"
           style={{ color: 'var(--ink-secondary)' }}
         >
           <span>点击任意高校行展开调查样本与文献详情</span>
@@ -52,7 +54,7 @@ export default function Chart3CampusRates({ data, hustSurvey, onOpenPoster }) {
           </span>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           {data.campuses.map((item, idx) => {
             const isSelected = activeCampus?.city === item.city;
             const barPct = Math.min(100, (item.value / maxAxis) * 100);
@@ -63,7 +65,7 @@ export default function Chart3CampusRates({ data, hustSurvey, onOpenPoster }) {
                 type="button"
                 onClick={() => setActiveCampus(item)}
                 whileHover={{ x: 2 }}
-                className="w-full text-left py-2.5 px-3 rounded-xl border transition-all cursor-pointer"
+                className="w-full text-left py-2 px-2.5 rounded-xl border transition-all cursor-pointer"
                 style={{
                   backgroundColor: isSelected ? 'var(--bg-card)' : 'transparent',
                   borderColor: isSelected
@@ -166,7 +168,7 @@ export default function Chart3CampusRates({ data, hustSurvey, onOpenPoster }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.22 }}
-              className="mt-4 p-3.5 sm:p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="mt-3 p-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
               style={{
                 backgroundColor: 'var(--bg-card)',
                 borderColor: 'var(--border-strong)'

@@ -59,9 +59,9 @@ export function RevealBlock({ children, delay = 0, y = 10, className = '' }) {
  */
 export function ChapterSidebar({ chapter, index, pullQuote }) {
   return (
-    <RevealBlock className="h-full flex flex-col justify-between gap-4 p-5 sm:p-6 rounded-3xl editorial-card">
+    <RevealBlock className="h-full flex flex-col justify-between gap-3 p-4 sm:p-5 rounded-3xl editorial-card">
       <div>
-        <div className="flex items-center justify-between gap-2 mb-2.5">
+        <div className="flex items-center justify-between gap-2 mb-2">
           <span
             className="inline-flex items-center px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.14em] uppercase border"
             style={{
@@ -77,13 +77,13 @@ export function ChapterSidebar({ chapter, index, pullQuote }) {
           </span>
         </div>
 
-        <h2 className="font-editorial text-xl sm:text-2xl xl:text-[1.62rem] font-black leading-[1.26] tracking-tight mb-3.5">
+        <h2 className="font-editorial text-xl sm:text-[1.45rem] xl:text-[1.55rem] font-black leading-[1.24] tracking-tight mb-3">
           {chapter.heading}
         </h2>
 
         {chapter.leadStat && (
           <div
-            className="p-3 sm:p-3.5 rounded-2xl border-l-4 mb-3.5 flex items-center gap-3"
+            className="p-2.5 sm:p-3 rounded-2xl border-l-4 mb-3 flex items-center gap-3"
             style={{
               backgroundColor: 'var(--bg-elevated)',
               borderLeftColor: 'var(--accent-red)'
@@ -91,7 +91,7 @@ export function ChapterSidebar({ chapter, index, pullQuote }) {
           >
             <div className="shrink-0">
               <span
-                className="font-editorial text-2xl sm:text-3xl font-black tabular-nums leading-none"
+                className="font-editorial text-2xl font-black tabular-nums leading-none"
                 style={{ color: 'var(--accent-red)' }}
               >
                 {chapter.leadStat.value}
@@ -100,18 +100,18 @@ export function ChapterSidebar({ chapter, index, pullQuote }) {
                 {chapter.leadStat.unit}
               </span>
             </div>
-            <div className="h-7 w-px shrink-0" style={{ backgroundColor: 'var(--border-strong)' }} />
+            <div className="h-6 w-px shrink-0" style={{ backgroundColor: 'var(--border-strong)' }} />
             <p className="text-[11.5px] leading-snug" style={{ color: 'var(--ink-secondary)' }}>
               {chapter.leadStat.caption}
             </p>
           </div>
         )}
 
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           {chapter.paragraphs.map((p, idx) => (
             <p
               key={idx}
-              className={`text-[14px] xl:text-[14.8px] leading-[1.76] tracking-[0.01em] ${
+              className={`text-[13.8px] xl:text-[14.2px] leading-[1.7] tracking-[0.01em] ${
                 idx === 0
                   ? 'first-letter:text-2xl first-letter:font-editorial first-letter:font-black first-letter:mr-1 first-letter:leading-none'
                   : ''
@@ -126,17 +126,17 @@ export function ChapterSidebar({ chapter, index, pullQuote }) {
 
       {pullQuote && (
         <div
-          className="mt-2 p-3.5 rounded-2xl border relative overflow-hidden"
+          className="mt-1.5 p-3 rounded-2xl border relative overflow-hidden"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-strong)'
           }}
         >
           <Quote
-            className="w-8 h-8 absolute -top-1 -left-1 opacity-15"
+            className="w-6 h-6 absolute top-2 right-2.5 opacity-15"
             style={{ color: 'var(--accent-red)' }}
           />
-          <p className="relative z-10 font-editorial text-sm sm:text-[15px] font-black leading-relaxed">
+          <p className="relative z-10 font-editorial text-xs sm:text-sm font-black leading-relaxed pr-5">
             “{pullQuote}”
           </p>
         </div>

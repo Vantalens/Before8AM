@@ -17,23 +17,25 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
   const inView = useInView(chartRef, { once: true, amount: 0.05 });
 
   return (
-    <div ref={chartRef} className="h-full editorial-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
-      {/* 头部 */}
+    <div ref={chartRef} className="h-full editorial-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+      {/* 头部（紧凑同行标签+标题） */}
       <div
-        className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b"
         style={{ borderColor: 'var(--border-ink)' }}
       >
         <div>
-          <span
-            className="inline-block px-2.5 py-0.5 rounded text-xs font-bold tracking-wider mb-1.5"
-            style={{ backgroundColor: 'var(--accent-amber-soft)', color: 'var(--accent-amber)' }}
-          >
-            {data.badge}
-          </span>
-          <h3 className="font-editorial text-xl sm:text-2xl font-black leading-tight">
-            {data.title}
-          </h3>
-          <p className="text-xs sm:text-[13.5px] mt-1" style={{ color: 'var(--ink-secondary)' }}>
+          <div className="flex flex-wrap items-center gap-2 mb-0.5">
+            <span
+              className="inline-block px-2 py-0.5 rounded text-[11px] font-bold tracking-wider"
+              style={{ backgroundColor: 'var(--accent-amber-soft)', color: 'var(--accent-amber)' }}
+            >
+              {data.badge}
+            </span>
+            <h3 className="font-editorial text-lg sm:text-xl font-black leading-tight">
+              {data.title}
+            </h3>
+          </div>
+          <p className="text-xs" style={{ color: 'var(--ink-secondary)' }}>
             {data.subtitle}
           </p>
         </div>
@@ -41,47 +43,47 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
       </div>
 
       {/* 左右双图表等高区 */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 mt-4 items-stretch">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5 mt-3 items-stretch">
         <div
-          className="xl:col-span-6 p-4 rounded-2xl border flex flex-col justify-between"
+          className="xl:col-span-6 p-3.5 rounded-2xl border flex flex-col justify-between"
           style={{ backgroundColor: 'var(--bg-paper)', borderColor: 'var(--border-ink)' }}
         >
-          <div className="mb-3.5 flex items-baseline justify-between gap-2">
+          <div className="mb-2 flex items-baseline justify-between gap-2">
             <div>
-              <h4 className="font-editorial text-base sm:text-lg font-bold">
+              <h4 className="font-editorial text-sm sm:text-base font-bold">
                 哪些食物在早餐中更常出现？
               </h4>
-              <p className="text-[11.5px] mt-0.5" style={{ color: 'var(--ink-muted)' }}>
-                四类食物摄入比例（横轴标尺：0% — 100%）
+              <p className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                四类食物摄入比例（0% — 100%）
               </p>
             </div>
           </div>
 
-          <div className="space-y-3 my-auto">
+          <div className="space-y-2 my-auto">
             {data.foodTypes.map((food, idx) => {
               const color = CATEGORY_COLORS[food.key] || 'var(--accent-red)';
               return (
                 <div
                   key={food.label}
-                  className="p-2.5 sm:p-3 rounded-xl border"
+                  className="py-2 px-2.5 rounded-xl border"
                   style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-ink)' }}
                 >
-                  <div className="flex items-baseline justify-between gap-2 mb-1.5">
+                  <div className="flex items-baseline justify-between gap-2 mb-1">
                     <div className="min-w-0 truncate">
-                      <span className="font-bold text-xs sm:text-sm">{food.label}</span>
-                      <span className="text-[11px] ml-2" style={{ color: 'var(--ink-muted)' }}>
+                      <span className="font-bold text-xs">{food.label}</span>
+                      <span className="text-[10.5px] ml-1.5" style={{ color: 'var(--ink-muted)' }}>
                         {food.examples}
                       </span>
                     </div>
                     <span
-                      className="font-editorial text-lg sm:text-xl font-black tabular-nums shrink-0 leading-none"
+                      className="font-editorial text-base sm:text-lg font-black tabular-nums shrink-0 leading-none"
                       style={{ color }}
                     >
                       <AnimatedNumber value={food.value} decimals={1} suffix="%" />
                     </span>
                   </div>
                   <div
-                    className="h-3 rounded-full overflow-hidden"
+                    className="h-2.5 rounded-full overflow-hidden"
                     style={{ backgroundColor: 'var(--bg-elevated)' }}
                   >
                     <motion.div
@@ -99,15 +101,15 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
         </div>
 
         <div
-          className="xl:col-span-6 p-4 rounded-2xl border flex flex-col justify-between"
+          className="xl:col-span-6 p-3.5 rounded-2xl border flex flex-col justify-between"
           style={{ backgroundColor: 'var(--bg-paper)', borderColor: 'var(--border-ink)' }}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <div>
-              <h4 className="font-editorial text-base sm:text-lg font-bold">
+              <h4 className="font-editorial text-sm sm:text-base font-bold">
                 一顿早餐包含几类食物？
               </h4>
-              <p className="text-[11.5px] mt-0.5" style={{ color: 'var(--ink-muted)' }}>
+              <p className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
                 《膳食指南》建议至少含 3 类食物
               </p>
             </div>
@@ -144,13 +146,13 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
           </div>
 
           {/* 100% 全量构成光谱条 */}
-          <div className="mb-3.5">
-            <div className="flex justify-between text-[11px] font-bold mb-1">
-              <span style={{ color: 'var(--accent-red)' }}>← 1–2 类未达标合计 55.3%</span>
-              <span style={{ color: 'var(--accent-green)' }}>3–4 类达标合计 44.8% →</span>
+          <div className="mb-2.5">
+            <div className="flex justify-between text-[10.5px] font-bold mb-1">
+              <span style={{ color: 'var(--accent-red)' }}>← 1–2 类未达标 55.3%</span>
+              <span style={{ color: 'var(--accent-green)' }}>3–4 类达标 44.8% →</span>
             </div>
             <div
-              className="h-8 rounded-xl overflow-hidden flex p-1 gap-1"
+              className="h-6.5 rounded-xl overflow-hidden flex p-0.5 gap-1"
               style={{ backgroundColor: 'var(--bg-elevated)' }}
             >
               {data.diversityDist.map((seg) => {
@@ -174,8 +176,8 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
             </div>
           </div>
 
-          {/* 2x2 均衡指标格（与左侧 4 行高度严丝合缝匹配，采用真实 0-100% 迷你进度条） */}
-          <div className="grid grid-cols-2 gap-2.5 my-auto">
+          {/* 2x2 均衡指标格 */}
+          <div className="grid grid-cols-2 gap-2 my-auto">
             {data.diversityDist.map((item, idx) => {
               const isEmphasized =
                 (highlightGroup === 'unqualified' && !item.qualified) ||
@@ -185,16 +187,16 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
                 <motion.div
                   key={item.label}
                   animate={{ opacity: isEmphasized ? 1 : 0.5 }}
-                  className="p-3 rounded-xl border"
+                  className="p-2.5 rounded-xl border"
                   style={{
                     backgroundColor: 'var(--bg-card)',
                     borderColor: isEmphasized ? barColor : 'var(--border-ink)'
                   }}
                 >
-                  <div className="flex items-center justify-between gap-1 mb-1.5">
-                    <span className="text-xs font-bold">{item.label}</span>
+                  <div className="flex items-center justify-between gap-1 mb-1">
+                    <span className="text-[11.5px] font-bold">{item.label}</span>
                     <span
-                      className="text-[10px] px-1.5 py-0.5 rounded font-bold"
+                      className="text-[9.5px] px-1.5 py-0.5 rounded font-bold"
                       style={{
                         backgroundColor: item.qualified
                           ? 'var(--accent-green-soft)'
@@ -206,7 +208,7 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
                     </span>
                   </div>
                   <div
-                    className="font-editorial text-2xl font-black tabular-nums leading-none mb-2"
+                    className="font-editorial text-xl font-black tabular-nums leading-none mb-1.5"
                     style={{ color: barColor }}
                   >
                     {item.value}%
@@ -229,7 +231,7 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
           </div>
 
           <div
-            className="mt-3.5 p-3 rounded-xl flex items-start gap-2 text-xs leading-relaxed"
+            className="mt-2.5 p-2.5 rounded-xl flex items-start gap-2 text-[11.5px] leading-snug"
             style={{
               backgroundColor:
                 highlightGroup === 'unqualified'
@@ -252,27 +254,21 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
       </div>
 
       {/* 周末早餐悖论卡片 */}
-      <div className="mt-3.5 stamp-card rounded-2xl p-3.5 sm:p-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
+      <div className="mt-3 stamp-card rounded-2xl p-3">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5">
             <div
-              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
+              className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
               style={{ backgroundColor: 'var(--accent-blue-soft)', color: 'var(--accent-blue)' }}
             >
-              <CalendarDays className="w-5 h-5" />
+              <CalendarDays className="w-4.5 h-4.5" />
             </div>
             <div>
-              <div
-                className="text-[11px] font-bold tracking-wider uppercase"
-                style={{ color: 'var(--accent-blue)' }}
-              >
-                反直觉发现 · 周末早餐悖论
-              </div>
-              <h4 className="font-editorial text-base sm:text-lg font-black mt-0.5">
-                周末没了早八压迫，每天吃早餐比例反而跌落 {data.weekendParadox.drop}
+              <h4 className="font-editorial text-sm sm:text-base font-black">
+                周末悖论：没了早八压迫，每天吃早餐比例反而跌落 {data.weekendParadox.drop}
               </h4>
               <p
-                className="text-xs mt-1 leading-relaxed max-w-2xl"
+                className="text-[11.5px] mt-0.5 leading-snug max-w-2xl"
                 style={{ color: 'var(--ink-secondary)' }}
               >
                 {data.weekendParadox.insight}
@@ -280,45 +276,45 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0 self-start md:self-center">
+          <div className="flex items-center gap-2 shrink-0 self-start md:self-center">
             <button
               type="button"
               onClick={() => setDayMode('weekday')}
-              className="py-2.5 px-3.5 rounded-xl border-2 text-center min-w-[98px] cursor-pointer transition-all"
+              className="py-1.5 px-3 rounded-xl border-2 text-center min-w-[90px] cursor-pointer transition-all"
               style={{
                 backgroundColor:
                   dayMode === 'weekday' ? 'var(--accent-blue-soft)' : 'var(--bg-paper)',
                 borderColor: dayMode === 'weekday' ? 'var(--accent-blue)' : 'var(--border-ink)'
               }}
             >
-              <div className="text-[11px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
-                工作日每天吃
+              <div className="text-[10.5px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                工作日
               </div>
               <div
-                className="font-editorial text-xl sm:text-2xl font-black tabular-nums mt-0.5"
+                className="font-editorial text-lg sm:text-xl font-black tabular-nums"
                 style={{ color: 'var(--accent-blue)' }}
               >
                 {data.weekendParadox.weekday}%
               </div>
             </button>
-            <span className="font-bold text-sm" style={{ color: 'var(--ink-muted)' }}>
+            <span className="font-bold text-xs" style={{ color: 'var(--ink-muted)' }}>
               →
             </span>
             <button
               type="button"
               onClick={() => setDayMode('weekend')}
-              className="py-2.5 px-3.5 rounded-xl border-2 text-center min-w-[98px] cursor-pointer transition-all"
+              className="py-1.5 px-3 rounded-xl border-2 text-center min-w-[90px] cursor-pointer transition-all"
               style={{
                 backgroundColor:
                   dayMode === 'weekend' ? 'var(--accent-red-soft)' : 'var(--bg-paper)',
                 borderColor: dayMode === 'weekend' ? 'var(--accent-red)' : 'var(--border-ink)'
               }}
             >
-              <div className="text-[11px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
-                周末每天吃
+              <div className="text-[10.5px] font-bold" style={{ color: 'var(--ink-secondary)' }}>
+                周末
               </div>
               <div
-                className="font-editorial text-xl sm:text-2xl font-black tabular-nums mt-0.5"
+                className="font-editorial text-lg sm:text-xl font-black tabular-nums"
                 style={{ color: 'var(--accent-red)' }}
               >
                 {data.weekendParadox.weekend}%
@@ -329,7 +325,7 @@ export default function Chart2QualityParadox({ data, onOpenPoster }) {
       </div>
 
       <div
-        className="mt-3 pt-2.5 border-t text-[11px] font-semibold"
+        className="mt-2.5 pt-2 border-t text-[11px] font-semibold"
         style={{ borderColor: 'var(--border-ink)', color: 'var(--ink-muted)' }}
       >
         数据来源：{data.source}

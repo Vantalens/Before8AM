@@ -363,7 +363,7 @@ export default function ClosingResonanceAndMindmap({
                     borderColor: 'var(--border-ink)'
                   }}
                 >
-                  <div className="h-44 sm:h-48 w-full overflow-hidden bg-stone-200">
+                  <div className="h-32 sm:h-34 w-full overflow-hidden bg-stone-200">
                     <img
                       src={poster.img}
                       alt={poster.title}

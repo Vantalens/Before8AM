@@ -314,54 +314,66 @@ export default function ClosingResonanceAndMindmap({
             />
           </div>
 
-          {/* 四个等高对齐的分支节点列 */}
+          {/* 四个等高对齐的分支节点列（拆分序号眉标与主标题，杜绝词中断行） */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-3.5">
-            {mindMap.branches.map((branch) => (
-              <div
-                key={branch.title}
-                className="p-4 rounded-2xl border-t-4 border flex flex-col justify-between"
-                style={{
-                  backgroundColor: 'var(--bg-paper)',
-                  borderColor: 'var(--border-ink)',
-                  borderTopColor: branch.color
-                }}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2 mb-2.5">
-                    <h4 className="font-editorial font-black text-sm sm:text-[15px] leading-snug">
-                      {branch.title}
-                    </h4>
-                    <button
-                      type="button"
-                      onClick={() => onJump(branch.targetId)}
-                      className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10.5px] font-bold shrink-0 cursor-pointer"
-                      style={{
-                        backgroundColor: 'var(--bg-elevated)',
-                        color: branch.color
-                      }}
-                    >
-                      定位
-                      <ArrowUpRight className="w-2.5 h-2.5" />
-                    </button>
-                  </div>
-
-                  <ul className="space-y-2">
-                    {branch.children.map((child, cIdx) => (
-                      <li
-                        key={cIdx}
-                        className="text-xs leading-relaxed pl-2.5 border-l-2"
+            {mindMap.branches.map((branch) => {
+              const parts = branch.title.split(' · ');
+              const eyebrow = parts.length > 1 ? parts[0] : '';
+              const mainHeading = parts.length > 1 ? parts.slice(1).join(' · ') : branch.title;
+              return (
+                <div
+                  key={branch.title}
+                  className="p-4 rounded-2xl border-t-4 border flex flex-col justify-between"
+                  style={{
+                    backgroundColor: 'var(--bg-paper)',
+                    borderColor: 'var(--border-ink)',
+                    borderTopColor: branch.color
+                  }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span
+                        className="text-[11px] font-extrabold tracking-wider"
+                        style={{ color: branch.color }}
+                      >
+                        {eyebrow}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onJump(branch.targetId)}
+                        className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10.5px] font-bold shrink-0 cursor-pointer"
                         style={{
-                          color: 'var(--ink-secondary)',
-                          borderColor: `${branch.color}66`
+                          backgroundColor: 'var(--bg-elevated)',
+                          color: branch.color
                         }}
                       >
-                        {child}
-                      </li>
-                    ))}
-                  </ul>
+                        定位
+                        <ArrowUpRight className="w-2.5 h-2.5" />
+                      </button>
+                    </div>
+
+                    <h4 className="font-editorial font-black text-[15px] leading-snug mb-2.5 whitespace-nowrap">
+                      {mainHeading}
+                    </h4>
+
+                    <ul className="space-y-2">
+                      {branch.children.map((child, cIdx) => (
+                        <li
+                          key={cIdx}
+                          className="text-xs leading-relaxed pl-2.5 border-l-2"
+                          style={{
+                            color: 'var(--ink-secondary)',
+                            borderColor: `${branch.color}66`
+                          }}
+                        >
+                          {child}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </RevealBlock>

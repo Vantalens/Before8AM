@@ -37,53 +37,54 @@ export default function Chart4SkipReasons({ data, onOpenPoster }) {
         <PosterTriggerButton onClick={() => onOpenPoster(3)} />
       </div>
 
-      {/* 调查样本筛选胶囊（标签左固定、胶囊组右对齐换行，消除第二行缩进错位） */}
-      <div className="mt-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3">
+      {/* 调查样本筛选胶囊（单行等高基线对齐） */}
+      <div className="mt-4 flex flex-wrap items-center gap-1.5">
         <span
-          className="inline-flex items-center gap-1 text-xs font-bold shrink-0 sm:pt-1.5"
+          className="inline-flex items-center gap-1 text-xs font-bold shrink-0 mr-1"
           style={{ color: 'var(--ink-muted)' }}
         >
           <Filter className="w-3.5 h-3.5" />
-          筛选样本：
+          样本：
         </span>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setSelectedCohort('all')}
-            className="px-3 py-1 rounded-full text-xs font-bold cursor-pointer transition-all"
-            style={{
-              backgroundColor:
-                selectedCohort === 'all' ? 'var(--ink-primary)' : 'var(--bg-elevated)',
-              color: selectedCohort === 'all' ? 'var(--bg-card)' : 'var(--ink-secondary)'
-            }}
-          >
-            全部并列
-          </button>
-          {data.cohorts.map((cohort) => {
-            const active = selectedCohort === cohort.id;
-            return (
-              <button
-                key={cohort.id}
-                type="button"
-                onClick={() => setSelectedCohort(cohort.id)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer border transition-all"
-                style={{
-                  backgroundColor: active ? cohort.color : 'var(--bg-card)',
-                  color: active ? '#fff' : 'var(--ink-primary)',
-                  borderColor: active ? cohort.color : 'var(--border-ink)'
-                }}
-              >
-                <span
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{ backgroundColor: active ? '#fff' : cohort.color }}
-                />
-                <span>{cohort.name}</span>
-                <span className="opacity-75 text-[10px]">({cohort.meta})</span>
-              </button>
-            );
-          })}
-        </div>
+        <button
+          type="button"
+          onClick={() => setSelectedCohort('all')}
+          className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer border transition-all"
+          style={{
+            backgroundColor:
+              selectedCohort === 'all' ? 'var(--ink-primary)' : 'var(--bg-elevated)',
+            color: selectedCohort === 'all' ? 'var(--bg-card)' : 'var(--ink-secondary)',
+            borderColor:
+              selectedCohort === 'all' ? 'var(--ink-primary)' : 'var(--border-ink)'
+          }}
+        >
+          全部并列
+        </button>
+        {data.cohorts.map((cohort) => {
+          const active = selectedCohort === cohort.id;
+          const shortMeta = cohort.meta.split(',').pop().trim();
+          return (
+            <button
+              key={cohort.id}
+              type="button"
+              onClick={() => setSelectedCohort(cohort.id)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer border transition-all"
+              style={{
+                backgroundColor: active ? cohort.color : 'var(--bg-card)',
+                color: active ? '#fff' : 'var(--ink-primary)',
+                borderColor: active ? cohort.color : 'var(--border-ink)'
+              }}
+            >
+              <span
+                className="w-2 h-2 rounded-full shrink-0"
+                style={{ backgroundColor: active ? '#fff' : cohort.color }}
+              />
+              <span>{cohort.name}</span>
+              <span className="opacity-75 text-[10px]">({shortMeta})</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* 紧凑单屏编辑部矩阵表格排布：左 4 列原因与口径注释，右 8 列条形与紧随数值 */}
